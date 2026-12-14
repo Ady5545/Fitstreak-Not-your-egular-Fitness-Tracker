@@ -12,7 +12,7 @@ StudySprint is a browser-first study workspace for building a realistic study rh
 - **Focus room (`/focus`)** — complete a 15, 25, or 45 minute sprint and save it directly into the study log.
 - **Account (`/login`)** — optional email/password and Google sign-in. Students can use every planner feature as guests.
 
-Sessions and goals remain in the current browser. Authentication does not sync study data. Account controls require the two public Supabase API values, email auth, and Google OAuth configuration. Copy `.env.example` to `.env.local`, add the URL and anon key from Supabase Project Settings → API, then set the Supabase Site URL and redirect URL to `https://studysprint-ady19.vercel.app/login`. Add the same two `VITE_` values to the Vercel project for Production and redeploy. Never put a Supabase service-role key in Vite or Git.
+Sessions and goals remain in the current browser. Authentication does not sync study data. Account controls use Firebase Authentication. Copy `.env.example` to `.env.local`, add the six web-app values from Firebase Console → Project settings, enable Email/Password and Google providers, add the deployed domain to Authorized domains, then add the same six `VITE_FIREBASE_` values to Vercel Production and redeploy. Firebase web config values are intended for browser use; never put Admin SDK service-account credentials in Vite or Git.
 
 ## Design direction
 
@@ -30,4 +30,4 @@ npm run build
 
 ## Stack and attribution
 
-React, TypeScript, Vite, Tailwind CSS, Lucide, Motion, Supabase Auth, and Vitest. The goal progress number adapts Julien Thibeaut's MIT-licensed [Motion Primitives animated number](https://21st.dev/@ibelick/components/animated-number). Google Fonts supplies the three type families. Vercel hosts the web build. Codex assisted with planning and implementation using DevForge, Matt Pocock's skills, and Ponytail guidance.
+React, TypeScript, Vite, Tailwind CSS, Lucide, Motion, Firebase Auth, and Vitest. The goal progress number adapts Julien Thibeaut's MIT-licensed [Motion Primitives animated number](https://21st.dev/@ibelick/components/animated-number). The local Card, Button, Input, Progress, and Alert primitives follow the selected shadcn/21st.dev interaction patterns. Google Fonts supplies the three type families. Vercel hosts the web build. Codex assisted with planning and implementation using DevForge, Matt Pocock's skills, and Ponytail guidance.

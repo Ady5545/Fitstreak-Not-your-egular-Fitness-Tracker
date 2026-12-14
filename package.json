@@ -11,7 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.120.0",
+    "firebase": "^13.5.0",
     "lucide-react": "^0.468.0",
     "motion": "^15.0.2",
     "react": "^19.0.0",

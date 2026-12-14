@@ -1,14 +1,15 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useState } from "react";
 import {
   dashboard,
   formatMinutes,
   inactivityAlerts,
   type Session,
-} from './domain';
-import './Dashboard.css';
+} from "./domain";
+import "./Dashboard.css";
+import { Progress } from "./ui";
 
 const AnimatedNumber = lazy(() =>
-  import('./AnimatedNumber').then((module) => ({
+  import("./AnimatedNumber").then((module) => ({
     default: module.AnimatedNumber,
   })),
 );
@@ -28,9 +29,9 @@ export default function Dashboard({
 }: Props) {
   const [editingGoal, setEditingGoal] = useState(false);
   const [goalInput, setGoalInput] = useState(
-    goalMinutes ? String(goalMinutes / 60) : '',
+    goalMinutes ? String(goalMinutes / 60) : "",
   );
-  const [goalError, setGoalError] = useState('');
+  const [goalError, setGoalError] = useState("");
   const stats = dashboard({ version: 1, sessions, goalMinutes }, today);
   const overdue = inactivityAlerts(sessions, today);
   const maximum = Math.max(1, ...stats.subjects.map((item) => item.minutes));
@@ -46,12 +47,12 @@ export default function Dashboard({
       !/^\d+(?:\.\d)?$/.test(goalInput.trim())
     ) {
       setGoalError(
-        'Enter a goal from 0.1 to 168 hours, with at most one decimal place.',
+        "Enter a goal from 0.1 to 168 hours, with at most one decimal place.",
       );
       return;
     }
     onSaveGoal(Math.round(hours * 60));
-    setGoalError('');
+    setGoalError("");
     setEditingGoal(false);
   }
 
@@ -69,17 +70,17 @@ export default function Dashboard({
           <p className="dashboard-label">Time studied</p>
           <strong>{formatMinutes(stats.totalMinutes)}</strong>
           <span>
-            Across {stats.subjects.length}{' '}
-            {stats.subjects.length === 1 ? 'subject' : 'subjects'}
+            Across {stats.subjects.length}{" "}
+            {stats.subjects.length === 1 ? "subject" : "subjects"}
           </span>
         </article>
         <article className="dashboard-card dashboard-weakest">
           <p className="dashboard-label">Needs attention</p>
-          <strong>{stats.weakestSubject?.subject ?? 'No sessions yet'}</strong>
+          <strong>{stats.weakestSubject?.subject ?? "No sessions yet"}</strong>
           <span>
             {stats.weakestSubject
               ? `Average confidence ${stats.weakestSubject.averageConfidence.toFixed(1)} / 5`
-              : 'Log a session to find your focus'}
+              : "Log a session to find your focus"}
           </span>
         </article>
       </div>
@@ -91,27 +92,26 @@ export default function Dashboard({
             <strong>
               {goalMinutes
                 ? `${formatMinutes(stats.totalMinutes)} of ${formatMinutes(goalMinutes)}`
-                : 'Set your weekly target'}
+                : "Set your weekly target"}
             </strong>
           </div>
           <button
             type="button"
             className="dashboard-text-button"
             onClick={() => {
-              setGoalInput(goalMinutes ? String(goalMinutes / 60) : '');
-              setGoalError('');
+              setGoalInput(goalMinutes ? String(goalMinutes / 60) : "");
+              setGoalError("");
               setEditingGoal(!editingGoal);
             }}
           >
-            {editingGoal ? 'Cancel' : goalMinutes ? 'Edit goal' : 'Set goal'}
+            {editingGoal ? "Cancel" : goalMinutes ? "Edit goal" : "Set goal"}
           </button>
         </div>
         {goalMinutes ? (
           <>
-            <progress
-              max="100"
+            <Progress
               value={stats.progressPercent ?? 0}
-              aria-label="Weekly goal progress"
+              label="Weekly goal progress"
             />
             <p className="dashboard-progress-copy">
               <Suspense fallback={Math.round(stats.progressPercent ?? 0)}>
@@ -137,7 +137,7 @@ export default function Dashboard({
                 step="0.1"
                 value={goalInput}
                 onChange={(event) => setGoalInput(event.target.value)}
-                aria-describedby={goalError ? 'goal-error' : undefined}
+                aria-describedby={goalError ? "goal-error" : undefined}
                 aria-invalid={Boolean(goalError)}
               />
               <button type="submit">Save goal</button>
@@ -180,7 +180,7 @@ export default function Dashboard({
           <h3>Smart reminders</h3>
           {overdue.length > 0 && (
             <p>
-              You haven’t studied {overdue[0].subject} for{' '}
+              You haven’t studied {overdue[0].subject} for{" "}
               {overdue[0].daysSince} days. Time to revise it!
             </p>
           )}
@@ -188,7 +188,7 @@ export default function Dashboard({
             <p>
               {stats.remainingMinutes > 0
                 ? `You’re ${formatMinutes(stats.remainingMinutes)} short of this week’s target.`
-                : 'You’ve reached this week’s target. Great work!'}
+                : "You’ve reached this week’s target. Great work!"}
             </p>
           ) : (
             <p>Set a goal to see your weekly progress reminder.</p>

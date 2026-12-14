@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -8,20 +8,33 @@ import {
   Lightbulb,
   RotateCcw,
   Sparkles,
-} from 'lucide-react';
-import type { Session, SessionInput } from './domain';
-import type { User } from '@supabase/supabase-js';
+} from "lucide-react";
+import type { Session, SessionInput } from "./domain";
 import {
   dashboard,
   formatMinutes,
   subjectSummaries,
   weeklySessions,
-} from './domain';
-import { authConfigError, authConfigured, supabase } from './authClient';
-import './StudyPages.css';
+} from "./domain";
+import {
+  authConfigError,
+  authConfigured,
+  firebaseAuth,
+  googleProvider,
+} from "./authClient";
+import {
+  createUserWithEmailAndPassword,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut as firebaseSignOut,
+  type User,
+} from "firebase/auth";
+import { Alert, Button, Card, Input } from "./ui";
+import "./StudyPages.css";
 
 type Props = {
-  page: '/focus' | '/insights';
+  page: "/focus" | "/insights";
   sessions: Session[];
   today: string;
   onComplete: (draft: SessionInput) => void;
@@ -33,7 +46,7 @@ export default function StudyPages({
   today,
   onComplete,
 }: Props) {
-  return page === '/focus' ? (
+  return page === "/focus" ? (
     <FocusRoom today={today} onComplete={onComplete} />
   ) : (
     <Insights sessions={sessions} today={today} />
@@ -47,12 +60,12 @@ function FocusRoom({
   today: string;
   onComplete: (draft: SessionInput) => void;
 }) {
-  const [subject, setSubject] = useState('');
+  const [subject, setSubject] = useState("");
   const [minutes, setMinutes] = useState(25);
   const [secondsLeft, setSecondsLeft] = useState(25 * 60);
   const [running, setRunning] = useState(false);
   const [completed, setCompleted] = useState(false);
-  const [saveError, setSaveError] = useState('');
+  const [saveError, setSaveError] = useState("");
   const [confidence, setConfidence] = useState(3);
   useEffect(() => {
     if (!running) return;
@@ -81,13 +94,13 @@ function FocusRoom({
   }
   function finish() {
     if (!subject.trim()) {
-      setSaveError('Add the subject you worked on before saving this sprint.');
+      setSaveError("Add the subject you worked on before saving this sprint.");
       return;
     }
     onComplete({ date: today, subject: subject.trim(), minutes, confidence });
-    setSubject('');
+    setSubject("");
     setCompleted(false);
-    setSaveError('');
+    setSaveError("");
     setSecondsLeft(minutes * 60);
   }
   return (
@@ -108,10 +121,10 @@ function FocusRoom({
             <span>
               <i />
               {running
-                ? 'SPRINT IN PROGRESS'
+                ? "SPRINT IN PROGRESS"
                 : completed
-                  ? 'SPRINT COMPLETE'
-                  : 'READY WHEN YOU ARE'}
+                  ? "SPRINT COMPLETE"
+                  : "READY WHEN YOU ARE"}
             </span>
             <span>LOCAL SESSION</span>
           </div>
@@ -134,14 +147,14 @@ function FocusRoom({
             </svg>
             <div className="timer-readout">
               <span>
-                {String(Math.floor(secondsLeft / 60)).padStart(2, '0')}:
-                {String(secondsLeft % 60).padStart(2, '0')}
+                {String(Math.floor(secondsLeft / 60)).padStart(2, "0")}:
+                {String(secondsLeft % 60).padStart(2, "0")}
               </span>
               <small>
                 {running
-                  ? 'STAY WITH IT'
+                  ? "STAY WITH IT"
                   : completed
-                    ? 'YOU SHOWED UP'
+                    ? "YOU SHOWED UP"
                     : `${minutes} MINUTE SPRINT`}
               </small>
             </div>
@@ -170,10 +183,10 @@ function FocusRoom({
                 onClick={() => setRunning((value) => !value)}
               >
                 {running
-                  ? 'Pause sprint'
+                  ? "Pause sprint"
                   : secondsLeft < minutes * 60
-                    ? 'Resume sprint'
-                    : 'Begin sprint'}{' '}
+                    ? "Resume sprint"
+                    : "Begin sprint"}{" "}
                 <ArrowDownRight size={17} />
               </button>
             )}
@@ -196,7 +209,7 @@ function FocusRoom({
               value={subject}
               onChange={(event) => {
                 setSubject(event.target.value);
-                setSaveError('');
+                setSaveError("");
               }}
               placeholder="e.g. Organic chemistry"
               maxLength={60}
@@ -267,7 +280,7 @@ function Insights({ sessions, today }: { sessions: Session[]; today: string }) {
       Array.from({ length: 7 }, (_, index) => {
         const date = new Date(`${today}T12:00:00`);
         date.setDate(date.getDate() - index);
-        const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+        const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
         return {
           date: key,
           minutes: current
@@ -302,12 +315,12 @@ function Insights({ sessions, today }: { sessions: Session[]; today: string }) {
             <h2>
               {priority
                 ? `Give ${priority.subject} a little more room.`
-                : 'Start with one honest session.'}
+                : "Start with one honest session."}
             </h2>
             <p>
               {priority
                 ? `Your logged confidence is lowest here (${priority.averageConfidence.toFixed(1)} / 5 on average). A short review sprint today could make this week feel more balanced.`
-                : 'Log time and a confidence score for each subject. Your revision suggestions grow from your own entries.'}
+                : "Log time and a confidence score for each subject. Your revision suggestions grow from your own entries."}
             </p>
           </div>
           <a href="/focus">
@@ -316,10 +329,10 @@ function Insights({ sessions, today }: { sessions: Session[]; today: string }) {
         </div>
         <div className="insight-footnote">
           <CircleHelp size={14} /> Based on your average confidence in the last
-          7 days.{' '}
+          7 days.{" "}
           {priority
-            ? 'You can change this pattern any time by logging a new session.'
-            : 'No sessions are used to invent a recommendation.'}
+            ? "You can change this pattern any time by logging a new session."
+            : "No sessions are used to invent a recommendation."}
         </div>
       </div>
       <div className="insight-stats">
@@ -330,7 +343,7 @@ function Insights({ sessions, today }: { sessions: Session[]; today: string }) {
         </article>
         <article>
           <span>SUBJECTS IN ROTATION</span>
-          <strong>{perSubject.length.toString().padStart(2, '0')}</strong>
+          <strong>{perSubject.length.toString().padStart(2, "0")}</strong>
           <small>with a session in the last 7 days</small>
         </article>
         <article>
@@ -339,14 +352,14 @@ function Insights({ sessions, today }: { sessions: Session[]; today: string }) {
             {bestDay?.minutes
               ? new Date(`${bestDay.date}T12:00:00`).toLocaleDateString(
                   undefined,
-                  { weekday: 'short' },
+                  { weekday: "short" },
                 )
-              : '—'}
+              : "—"}
           </strong>
           <small>
             {bestDay?.minutes
               ? `${formatMinutes(bestDay.minutes)} logged`
-              : 'Your first mark is waiting'}
+              : "Your first mark is waiting"}
           </small>
         </article>
       </div>
@@ -362,7 +375,7 @@ function Insights({ sessions, today }: { sessions: Session[]; today: string }) {
                 <div>
                   <strong>{item.subject}</strong>
                   <span>
-                    {formatMinutes(item.minutes)} · confidence{' '}
+                    {formatMinutes(item.minutes)} · confidence{" "}
                     {item.averageConfidence.toFixed(1)}
                   </span>
                 </div>
@@ -391,20 +404,20 @@ function Insights({ sessions, today }: { sessions: Session[]; today: string }) {
             {Array.from({ length: 7 }, (_, i) => {
               const d = new Date(`${today}T12:00:00`);
               d.setDate(d.getDate() - 6 + i);
-              const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+              const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
               const mins = current
                 .filter((s) => s.date === key)
                 .reduce((n, s) => n + s.minutes, 0);
               return (
-                <div key={key} className={key === today ? 'is-today' : ''}>
-                  <span>{mins || ''}</span>
+                <div key={key} className={key === today ? "is-today" : ""}>
+                  <span>{mins || ""}</span>
                   <i
                     style={{
                       height: `${Math.max(mins ? 10 : 3, Math.min(100, (mins / 180) * 100))}%`,
                     }}
                   />
                   <small>
-                    {d.toLocaleDateString(undefined, { weekday: 'narrow' })}
+                    {d.toLocaleDateString(undefined, { weekday: "narrow" })}
                   </small>
                 </div>
               );
@@ -420,83 +433,81 @@ function Insights({ sessions, today }: { sessions: Session[]; today: string }) {
 }
 
 export function AccountPage() {
-  const [mode, setMode] = useState<'signin' | 'signup'>('signin');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState("");
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(authConfigured);
   useEffect(() => {
-    if (!supabase) return;
-    void supabase.auth.getSession().then(({ data, error }) => {
-      setUser(data.session?.user ?? null);
-      if (error) setMessage(error.message);
+    if (!firebaseAuth) return;
+    return onAuthStateChanged(firebaseAuth, (nextUser) => {
+      setUser(nextUser);
       setLoading(false);
     });
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((event, session) => {
-      setUser(session?.user ?? null);
-      setLoading(false);
-      if (event === 'SIGNED_IN') setMessage('You are signed in.');
-      if (event === 'SIGNED_OUT') setMessage('You have signed out.');
-    });
-    return () => subscription.unsubscribe();
   }, []);
   async function submit(e: FormEvent) {
     e.preventDefault();
-    if (!supabase) return;
+    if (!firebaseAuth) return;
     setBusy(true);
-    setMessage('');
+    setMessage("");
     try {
       const result =
-        mode === 'signup'
-          ? await supabase.auth.signUp({
-              email: email.trim(),
+        mode === "signup"
+          ? await createUserWithEmailAndPassword(
+              firebaseAuth,
+              email.trim(),
               password,
-              options: { emailRedirectTo: `${window.location.origin}/login` },
-            })
-          : await supabase.auth.signInWithPassword({ email: email.trim(), password });
-      if (result.error) throw result.error;
+            )
+          : await signInWithEmailAndPassword(
+              firebaseAuth,
+              email.trim(),
+              password,
+            );
       setMessage(
-        mode === 'signup'
-          ? result.data.session
-            ? 'Account created. You are signed in.'
-            : 'Account created. Check your email to confirm it, then sign in.'
-          : 'You are signed in.',
+        mode === "signup"
+          ? "Account created. You are signed in."
+          : "You are signed in.",
       );
-      if (result.data.session) setUser(result.data.session.user);
+      setUser(result.user);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Authentication failed. Try again.');
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "Authentication failed. Try again.",
+      );
     } finally {
       setBusy(false);
     }
   }
   async function google() {
-    if (!supabase) return;
+    if (!firebaseAuth || !googleProvider) return;
     setBusy(true);
     try {
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: 'google',
-        options: { redirectTo: `${window.location.origin}/login` },
-      });
-      if (error) throw error;
+      const result = await signInWithPopup(firebaseAuth, googleProvider);
+      setUser(result.user);
+      setMessage("You are signed in with Google.");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Google sign-in failed. Try again.');
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "Google sign-in failed. Try again.",
+      );
       setBusy(false);
     }
   }
   async function signOut() {
-    if (!supabase) return;
+    if (!firebaseAuth) return;
     setBusy(true);
     try {
-      const { error } = await supabase.auth.signOut();
-      if (error) throw error;
+      await firebaseSignOut(firebaseAuth);
       setUser(null);
-      setMessage('You have signed out.');
+      setMessage("You have signed out.");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Sign out failed. Try again.');
+      setMessage(
+        error instanceof Error ? error.message : "Sign out failed. Try again.",
+      );
     } finally {
       setBusy(false);
     }
@@ -522,56 +533,58 @@ export function AccountPage() {
         </div>
       </div>
       <div className="account-form-wrap">
-        <div className="account-form">
+        <Card className="account-form">
           <p className="eyebrow">STUDYSPRINT ACCOUNT</p>
           <h2>
             {user
-              ? 'You’re signed in.'
-              : mode === 'signin'
-                ? 'Welcome back.'
-                : 'Create your account.'}
+              ? "You’re signed in."
+              : mode === "signin"
+                ? "Welcome back."
+                : "Create your account."}
           </h2>
           {loading ? (
-            <p className="account-hint" role="status">Checking your session…</p>
+            <p className="account-hint" role="status">
+              Checking your session…
+            </p>
           ) : user ? (
             <>
               <p className="account-hint">
                 Signed in as {user.email}. Your study log currently stays in
                 this browser and is not synced to your account.
               </p>
-              <button
+              <Button
                 className="google-action"
                 type="button"
                 onClick={signOut}
                 disabled={busy}
               >
-                {busy ? 'Signing out…' : 'Sign out'}
-              </button>
+                {busy ? "Signing out…" : "Sign out"}
+              </Button>
             </>
           ) : (
             <>
               <p className="account-hint">
                 {authConfigured
-                  ? 'Your account session is handled securely by Supabase. Your study log stays in this browser.'
-                  : 'Accounts are not enabled on this deployment yet. You can still use every planner feature without signing in.'}
+                  ? "Your account session is handled securely by Supabase. Your study log stays in this browser."
+                  : "Accounts are not enabled on this deployment yet. You can still use every planner feature without signing in."}
               </p>
               <div className="account-tabs">
                 <button
                   type="button"
-                  aria-pressed={mode === 'signin'}
+                  aria-pressed={mode === "signin"}
                   onClick={() => {
-                    setMode('signin');
-                    setMessage('');
+                    setMode("signin");
+                    setMessage("");
                   }}
                 >
                   Sign in
                 </button>
                 <button
                   type="button"
-                  aria-pressed={mode === 'signup'}
+                  aria-pressed={mode === "signup"}
                   onClick={() => {
-                    setMode('signup');
-                    setMessage('');
+                    setMode("signup");
+                    setMessage("");
                   }}
                 >
                   Create account
@@ -580,66 +593,76 @@ export function AccountPage() {
               <form onSubmit={submit}>
                 <label>
                   Email address
-                  <input
+                  <Input
                     type="email"
                     autoComplete="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
-                    disabled={!supabase}
+                    disabled={!firebaseAuth}
                   />
                 </label>
                 <label>
                   Password
-                  <input
+                  <Input
                     type="password"
                     autoComplete={
-                      mode === 'signup' ? 'new-password' : 'current-password'
+                      mode === "signup" ? "new-password" : "current-password"
                     }
                     minLength={6}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
-                    disabled={!supabase}
+                    disabled={!firebaseAuth}
                   />
                 </label>
-                <button className="primary-action" disabled={busy || !supabase}>
+                <Button
+                  className="primary-action"
+                  disabled={busy || !firebaseAuth}
+                >
                   {busy
-                    ? 'One moment…'
-                    : mode === 'signin'
-                      ? 'Sign in'
-                      : 'Create account'}{' '}
+                    ? "One moment…"
+                    : mode === "signin"
+                      ? "Sign in"
+                      : "Create account"}{" "}
                   <ArrowUpRight size={16} />
-                </button>
+                </Button>
               </form>
               <div className="account-divider">
                 <span>OR CONTINUE WITH</span>
               </div>
-              <button
+              <Button
                 className="google-action"
                 type="button"
                 onClick={google}
-                disabled={busy || !supabase}
+                disabled={busy || !firebaseAuth}
               >
                 <b>G</b> Google
-              </button>
+              </Button>
               {authConfigError && (
-                <p className="config-note">
-                  {authConfigError} Configure email auth and Google OAuth in
-                  Supabase, then redeploy.
-                </p>
+                <Alert tone="error">
+                  {authConfigError} Enable Email/Password and Google providers
+                  in Firebase Authentication, then redeploy.
+                </Alert>
               )}
             </>
           )}
           {message && (
-            <p role="status" className="auth-message">
+            <Alert
+              tone={
+                message.toLowerCase().includes("failed") ||
+                message.toLowerCase().includes("invalid")
+                  ? "error"
+                  : "success"
+              }
+            >
               {message}
-            </p>
+            </Alert>
           )}
           <p className="guest-note">
             No account needed to study. <a href="/">Continue as a guest →</a>
           </p>
-        </div>
+        </Card>
       </div>
     </section>
   );
