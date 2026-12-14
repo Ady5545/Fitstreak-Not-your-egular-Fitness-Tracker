@@ -1,30 +1,168 @@
-.study-dashboard { display: grid; gap: 1.25rem; color: #17233b; }
-.dashboard-heading h2 { margin: .15rem 0; font-size: clamp(1.6rem, 3vw, 2.1rem); }
-.dashboard-heading p { margin: .15rem 0; color: #5c6677; }
-.dashboard-eyebrow { font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
-.dashboard-metrics, .dashboard-lower { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.dashboard-card { min-width: 0; border: 1px solid #deded8; border-radius: 1.1rem; background: #fffefa; padding: 1.25rem; box-shadow: 0 5px 20px #17233b08; }
-.dashboard-card strong { display: block; overflow-wrap: anywhere; font-size: clamp(1.35rem, 3vw, 2rem); line-height: 1.2; }
-.dashboard-card span, .dashboard-card p { overflow-wrap: anywhere; }
-.dashboard-label { margin: 0 0 .6rem; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #555f71; }
-.dashboard-total { background: #fff2bb; }
-.dashboard-weakest { background: #ece9fa; }
-.dashboard-metrics span { display: block; margin-top: .5rem; color: #4a5364; }
-.dashboard-goal-header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
-.dashboard-text-button { border: 0; background: transparent; color: #253c74; font-weight: 700; text-decoration: underline; cursor: pointer; }
-.dashboard-goal progress { display: block; width: 100%; height: 1rem; margin-top: 1.2rem; accent-color: #e1aa18; }
-.dashboard-progress-copy { margin-bottom: 0; color: #4a5364; }
-.dashboard-goal-form { display: grid; gap: .5rem; margin-top: 1rem; }
-.dashboard-goal-form label { font-weight: 700; }
-.dashboard-goal-form div { display: flex; gap: .6rem; }
-.dashboard-goal-form input { width: min(10rem, 55%); border: 1px solid #7d8798; border-radius: .5rem; padding: .65rem; font: inherit; }
-.dashboard-goal-form button { border: 0; border-radius: .5rem; background: #17233b; color: white; padding: .65rem 1rem; font: inherit; font-weight: 700; cursor: pointer; }
-.dashboard-goal-form [role='alert'] { color: #a02029; margin: 0; }
-.dashboard-card h3 { margin: 0 0 1rem; font-size: 1.15rem; }
-.dashboard-chart ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
-.dashboard-chart-label { display: flex; justify-content: space-between; gap: .75rem; margin-bottom: .35rem; }
-.dashboard-chart-label strong { font-size: .9rem; white-space: nowrap; }
-.dashboard-chart-track { height: .7rem; border-radius: 999px; background: #e9e6f2; overflow: hidden; }
-.dashboard-chart-track span { display: block; height: 100%; border-radius: inherit; background: #8176d1; }
-.dashboard-alerts p { border-left: 3px solid #e2b23e; padding: .45rem .7rem; background: #fff9e8; border-radius: 0 .4rem .4rem 0; }
-@media (max-width: 650px) { .dashboard-metrics, .dashboard-lower { grid-template-columns: minmax(0, 1fr); } .dashboard-card { padding: 1rem; } }
+.study-dashboard {
+  display: grid;
+  gap: 1.25rem;
+  color: #17233b;
+}
+.dashboard-heading h2 {
+  margin: 0.15rem 0;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+.dashboard-heading p {
+  margin: 0.15rem 0;
+  color: #5c6677;
+}
+.dashboard-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.dashboard-metrics,
+.dashboard-lower {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.dashboard-card {
+  min-width: 0;
+  border: 1px solid #deded8;
+  border-radius: 1.1rem;
+  background: #fffefa;
+  padding: 1.25rem;
+  box-shadow: 0 5px 20px #17233b08;
+}
+.dashboard-card strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+.dashboard-card span,
+.dashboard-card p {
+  overflow-wrap: anywhere;
+}
+.dashboard-label {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #555f71;
+}
+.dashboard-total {
+  background: #fff2bb;
+}
+.dashboard-weakest {
+  background: #ece9fa;
+}
+.dashboard-metrics span {
+  display: block;
+  margin-top: 0.5rem;
+  color: #4a5364;
+}
+.dashboard-goal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+}
+.dashboard-text-button {
+  border: 0;
+  background: transparent;
+  color: #253c74;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.dashboard-goal progress {
+  display: block;
+  width: 100%;
+  height: 1rem;
+  margin-top: 1.2rem;
+  accent-color: #e1aa18;
+}
+.dashboard-progress-copy {
+  margin-bottom: 0;
+  color: #4a5364;
+}
+.dashboard-goal-form {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.dashboard-goal-form label {
+  font-weight: 700;
+}
+.dashboard-goal-form div {
+  display: flex;
+  gap: 0.6rem;
+}
+.dashboard-goal-form input {
+  width: min(10rem, 55%);
+  border: 1px solid #7d8798;
+  border-radius: 0.5rem;
+  padding: 0.65rem;
+  font: inherit;
+}
+.dashboard-goal-form button {
+  border: 0;
+  border-radius: 0.5rem;
+  background: #17233b;
+  color: white;
+  padding: 0.65rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dashboard-goal-form [role='alert'] {
+  color: #a02029;
+  margin: 0;
+}
+.dashboard-card h3 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+}
+.dashboard-chart ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+.dashboard-chart-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+.dashboard-chart-label strong {
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.dashboard-chart-track {
+  height: 0.7rem;
+  border-radius: 999px;
+  background: #e9e6f2;
+  overflow: hidden;
+}
+.dashboard-chart-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #8176d1;
+}
+.dashboard-alerts p {
+  border-left: 3px solid #e2b23e;
+  padding: 0.45rem 0.7rem;
+  background: #fff9e8;
+  border-radius: 0 0.4rem 0.4rem 0;
+}
+@media (max-width: 650px) {
+  .dashboard-metrics,
+  .dashboard-lower {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dashboard-card {
+    padding: 1rem;
+  }
+}

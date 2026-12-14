@@ -1,23 +1,41 @@
 # StudySprint build plan
 
-Status: planning draft based on the IAIB 2026 StudySprint problem statement supplied on 14 December 2026. This repository has no application code yet. The official Screening Round Guidelines and Rules of Participation take precedence over this plan.
+Status: active implementation plan, updated 14 December 2026. The core browser app and first design pass exist. The official Screening Round Guidelines and Rules of Participation take precedence over this plan.
+
+## Current implementation checkpoint — 14 December 2026
+
+The six mandatory planner capabilities are present in the app: local session records, edit/delete, subject and date filtering, weekly goals, derived subject summaries, and responsive reminders. The current work expands this from a single long screen into a small study workspace while preserving anonymous access and the same local data model.
+
+Routes now planned and implemented:
+
+- `/` — weekly overview, goal progress, subject breakdown, and smart reminders.
+- `/planner` — add/edit/delete sessions and filter study history.
+- `/insights` — transparent summaries derived from the student's own recent sessions, including a lowest-confidence revision suggestion and weekly rhythm chart.
+- `/focus` — 15, 25, or 45 minute focus sprint; a completed sprint is added to the same study log after the student names its subject and saves it.
+- `/login` — optional email/password and Google sign-in page. Guest access remains complete. Auth controls are disabled until Supabase URL/key and Google provider settings are configured. Account sign-in does not imply cloud sync; the session log remains browser-local.
+
+Visual system: an editorial “study field guide” direction with deep evergreen `#123426`, warm paper `#f5f3e9`, leaf lime `#d6ef55`, and high-contrast ink `#18382d`. Use exactly three type families: Playfair Display for display, Source Serif 4 for interface/body, and JetBrains Mono for compact labels and data. The UI/UX Pro Max targeted typography search returned this editorial triple stack. Its color search identified session green for study tools; the palette follows the supplied green/lime book emblem, with 10.57:1 lime/evergreen and 11.49:1 ink/paper contrast. Motion is limited to short page entrance, a scroll-view reveal where supported, active timer progress, and progress changes; essential content remains visible, and reduced-motion preferences are honored.
+
+Existing work includes the Motion Primitives animated number (MIT, featured on 21st.dev) and Lucide icons. New registry dependencies are not required for the route expansion. The bespoke timer and chart use the already-installed stack. The older proposed eight-component registry install list below is a reference inventory, not an unfulfilled blocker; retain only the registry component actually adapted and avoid copying components whose dependencies and interactions add no value.
+
+Next implementation order: finish route and auth configuration checks; review the 320px and desktop layouts; verify focus timer completion, persistence, edit/delete and alert recalculation; resolve the currently protected Vercel deployment's anonymous-access requirement; then prepare the submission video and screenshots before the **19 December 2026, 11:59 PM IST** deadline. Do not describe Google authentication as live until Supabase and Google OAuth are configured and exercised.
 
 ## 1. Outcome and scope
 
 Build a browser based personal study planner that lets a student record study sessions, see how study time is distributed, identify subjects needing attention, and follow a weekly hours goal. The app must work on a small phone and laptop, open without an account, and retain data in the same browser after refresh or reopening.
 
-The first release covers all six mandatory features. Bonus features wait until the required flows are implemented and tested. No backend, sign in, real personal data, or AI API is needed.
+The first release covers all six mandatory features. Focus sprints and explainable study insights extend the required planner with local-only behavior. Optional sign in is separate from planner access; do not promise cloud sync or AI coaching.
 
 ## 2. What we will build
 
-| Area | Student experience | Required feature |
-| --- | --- | --- |
-| Session form | Add date, subject, positive minutes, and confidence from 1 to 5; see field level errors | F1 |
-| History | View every saved session newest first, with subject and date filters | F2, F4 |
-| Record controls | Edit or delete any session; deletion asks for confirmation | F3 |
-| Goal settings | Set and edit a positive weekly hours target | F5 |
-| Dashboard | See hours in the last 7 days, subject time chart, weakest subject, and goal progress bar | F5 |
-| Smart alerts | See an inactivity reminder and remaining goal hours, both recalculated from saved data | F6 |
+| Area            | Student experience                                                                       | Required feature |
+| --------------- | ---------------------------------------------------------------------------------------- | ---------------- |
+| Session form    | Add date, subject, positive minutes, and confidence from 1 to 5; see field level errors  | F1               |
+| History         | View every saved session newest first, with subject and date filters                     | F2, F4           |
+| Record controls | Edit or delete any session; deletion asks for confirmation                               | F3               |
+| Goal settings   | Set and edit a positive weekly hours target                                              | F5               |
+| Dashboard       | See hours in the last 7 days, subject time chart, weakest subject, and goal progress bar | F5               |
+| Smart alerts    | See an inactivity reminder and remaining goal hours, both recalculated from saved data   | F6               |
 
 The main screen should make the next useful action obvious: log a session, review progress, or act on a reminder. On phones, use a single column with readable labels and controls; on larger screens, place the form, dashboard, and history in a clear grid. Charts must also expose text values so color is never the only way to read them.
 
@@ -38,7 +56,7 @@ These rules make the brief testable. They can be revised if the official guideli
 
 ## 4. Implementation approach
 
-**Proposed stack:** Vite, React, TypeScript, Tailwind CSS, and the selected 21st.dev registry components in section 17. Use browser `localStorage` for the goal and sessions. The selected subject chart uses Recharts. Keep calculation functions separate from React components so the date and goal rules can be tested directly. Lock dependencies and document exact setup commands in the README.
+**Stack:** Vite, React, TypeScript, Tailwind CSS, and the existing 21st.dev animated-number component. Use browser `localStorage` for the goal and sessions. Labeled CSS bars display subject time without a charting dependency. Keep calculation functions separate from React components so date and goal rules can be tested directly. Optional Supabase authentication does not synchronize sessions.
 
 Suggested structure:
 
@@ -66,18 +84,18 @@ The submission deadline in the brief is **19 December 2026, 11:59 PM IST**. Rese
 
 ## 6. Verification matrix
 
-| Scenario | Expected result |
-| --- | --- |
-| Blank subject, zero/negative minutes, confidence outside 1–5, malformed/future date | Save blocked with a clear field error |
-| Add several sessions on different dates | History newest first; data survives refresh and reopened browser |
-| Edit minutes, confidence, subject, or date | History and every affected dashboard value/alert update immediately |
-| Delete a session | Record disappears and derived values recalculate immediately |
-| Filter by subject and date range | Only matching history rows appear; dashboard scope remains stated and consistent |
-| Sessions today, six days ago, and seven days ago | First two count in “this week”; seven days ago does not |
-| Lowest confidence average and a tie | Weakest subject follows the documented tie rule |
-| Science last studied three days ago, then logged today | Inactivity alert appears, then disappears or changes |
-| Goal shortfall, exact goal, and exceeded goal | Remaining time and progress text are correct; progress bar caps visually at 100% |
-| Empty data, corrupted browser storage, and small phone width | Useful empty/recovery states; no crash, clipping, or inaccessible controls |
+| Scenario                                                                            | Expected result                                                                  |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Blank subject, zero/negative minutes, confidence outside 1–5, malformed/future date | Save blocked with a clear field error                                            |
+| Add several sessions on different dates                                             | History newest first; data survives refresh and reopened browser                 |
+| Edit minutes, confidence, subject, or date                                          | History and every affected dashboard value/alert update immediately              |
+| Delete a session                                                                    | Record disappears and derived values recalculate immediately                     |
+| Filter by subject and date range                                                    | Only matching history rows appear; dashboard scope remains stated and consistent |
+| Sessions today, six days ago, and seven days ago                                    | First two count in “this week”; seven days ago does not                          |
+| Lowest confidence average and a tie                                                 | Weakest subject follows the documented tie rule                                  |
+| Science last studied three days ago, then logged today                              | Inactivity alert appears, then disappears or changes                             |
+| Goal shortfall, exact goal, and exceeded goal                                       | Remaining time and progress text are correct; progress bar caps visually at 100% |
+| Empty data, corrupted browser storage, and small phone width                        | Useful empty/recovery states; no crash, clipping, or inaccessible controls       |
 
 Run focused automated tests for validation, date boundaries, aggregation, storage recovery, and alert rules. Use a browser interaction check for the complete add/edit/delete flow and responsive phone layout. Test the deployed app in an incognito window as the final release check.
 
@@ -98,7 +116,7 @@ After all six required features pass, optional work can be considered in this or
 
 ## 9. Screen and interaction specification
 
-This is a single page app. Navigation should be a short set of anchor links or a compact header; the student should not need to learn a multi-page workflow.
+The experience uses a compact five-route workspace. Persistent top navigation names the four study destinations, with account access kept secondary. Each route has a direct URL and must work on refresh. The dashboard remains the default landing screen; guest access never depends on account creation.
 
 ### 9.1 Dashboard, first screen
 
@@ -128,16 +146,16 @@ The app starts with an empty personal log. For demonstration, offer an explicit 
 
 Implement the following as pure functions that accept `today` explicitly, so tests do not depend on the clock:
 
-| Function | Inputs | Output and rule |
-| --- | --- | --- |
-| `validateSession` | Form values, local today | Field errors or a normalized session payload |
-| `rollingWindow` | Local today | Inclusive start and end `YYYY-MM-DD` dates |
-| `sessionsInWindow` | Sessions, local today | All sessions dated within the rolling window |
-| `summarizeSubjects` | Window sessions | Minutes and average confidence per normalized subject |
-| `weakestSubject` | Subject summaries | Lowest average confidence, with section 3 tie rules |
-| `goalProgress` | Window minutes, goal minutes | Actual minutes, remaining minutes, uncapped percentage, capped bar percentage |
-| `inactiveSubjects` | All sessions, local today | Previously logged subjects last studied at least 3 calendar days ago |
-| `filterHistory` | All sessions, subject/start/end | Sorted records matching inclusive filters |
+| Function            | Inputs                          | Output and rule                                                               |
+| ------------------- | ------------------------------- | ----------------------------------------------------------------------------- |
+| `validateSession`   | Form values, local today        | Field errors or a normalized session payload                                  |
+| `rollingWindow`     | Local today                     | Inclusive start and end `YYYY-MM-DD` dates                                    |
+| `sessionsInWindow`  | Sessions, local today           | All sessions dated within the rolling window                                  |
+| `summarizeSubjects` | Window sessions                 | Minutes and average confidence per normalized subject                         |
+| `weakestSubject`    | Subject summaries               | Lowest average confidence, with section 3 tie rules                           |
+| `goalProgress`      | Window minutes, goal minutes    | Actual minutes, remaining minutes, uncapped percentage, capped bar percentage |
+| `inactiveSubjects`  | All sessions, local today       | Previously logged subjects last studied at least 3 calendar days ago          |
+| `filterHistory`     | All sessions, subject/start/end | Sorted records matching inclusive filters                                     |
 
 Avoid parsing `YYYY-MM-DD` with UTC conversion for day comparisons. Validate calendar components and compare normalized date strings or local date ordinals. The calendar day difference must remain correct across month/year boundaries and daylight saving changes. Calculate from minutes, then format to hours and minutes so a 30 minute gap never becomes “0 hours short.”
 
@@ -145,13 +163,13 @@ Avoid parsing `YYYY-MM-DD` with UTC conversion for day comparisons. Validate cal
 
 With local today set to **14 December 2026**, a 10 hour goal, and these fictional sessions:
 
-| Date | Subject | Minutes | Confidence |
-| --- | --- | ---: | ---: |
-| 14 Dec | Maths | 45 | 3 |
-| 12 Dec | English | 30 | 4 |
-| 11 Dec | Science | 60 | 2 |
-| 8 Dec | Maths | 90 | 2 |
-| 7 Dec | Science | 120 | 1 |
+| Date   | Subject | Minutes | Confidence |
+| ------ | ------- | ------: | ---------: |
+| 14 Dec | Maths   |      45 |          3 |
+| 12 Dec | English |      30 |          4 |
+| 11 Dec | Science |      60 |          2 |
+| 8 Dec  | Maths   |      90 |          2 |
+| 7 Dec  | Science |     120 |          1 |
 
 The rolling window is 8–14 December. It includes 225 minutes (3 hours 45 minutes), excludes the 7 December session, and leaves 375 minutes (6 hours 15 minutes) to the goal. Maths totals 135 minutes; English totals 30; Science totals 60. Science is the weakest subject at confidence 2. Science was last studied three calendar days ago, so the inactivity reminder appears. Adding a 14 December Science session removes that reminder and updates the total, chart, weakest subject calculation, and goal gap. This fixture is a required automated test and a useful demo scenario.
 
@@ -159,16 +177,16 @@ The rolling window is 8–14 December. It includes 225 minutes (3 hours 45 minut
 
 Each package is small enough to review independently. Complete the listed check before moving to the next package.
 
-| ID | Deliverable | Implementation tasks | Completion evidence |
-| --- | --- | --- | --- |
-| P0 | Project baseline | Initialize Vite/React/TypeScript, Tailwind theme, selected 21st.dev components, scripts, test runner, lint/typecheck, README skeleton | Fresh install, build, lint, and typecheck pass |
-| P1 | Domain and storage | Define types, date helpers, validation, versioned storage, recovery messages | Unit tests for valid/invalid dates, numbers, and corrupt storage |
-| P2 | Form and history | Add, edit, delete, newest first list, confirmation and success feedback | Browser flow passes across refresh and reopened tab |
-| P3 | Filters | Subject and inclusive date range, clear action, matching count | Filter scenarios and empty result state pass |
-| P4 | Goal and aggregates | Goal editor, seven day total, subject chart, weakest subject, progress | Fixture in section 10.3 passes; all values update on edits/deletes |
-| P5 | Alerts | Inactivity and shortfall/success rules, reactive messages | Boundary and recent Science scenarios pass |
-| P6 | Usability | Phone layout, keyboard flow, labels, contrast, empty/error states | 320px and desktop checks; no clipping or keyboard trap |
-| P7 | Release package | Public repo, live deployment, screenshots, tool list, video, final checks | Three anonymous links verified before submission |
+| ID  | Deliverable         | Implementation tasks                                                                                                                  | Completion evidence                                                |
+| --- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| P0  | Project baseline    | Initialize Vite/React/TypeScript, Tailwind theme, selected 21st.dev components, scripts, test runner, lint/typecheck, README skeleton | Fresh install, build, lint, and typecheck pass                     |
+| P1  | Domain and storage  | Define types, date helpers, validation, versioned storage, recovery messages                                                          | Unit tests for valid/invalid dates, numbers, and corrupt storage   |
+| P2  | Form and history    | Add, edit, delete, newest first list, confirmation and success feedback                                                               | Browser flow passes across refresh and reopened tab                |
+| P3  | Filters             | Subject and inclusive date range, clear action, matching count                                                                        | Filter scenarios and empty result state pass                       |
+| P4  | Goal and aggregates | Goal editor, seven day total, subject chart, weakest subject, progress                                                                | Fixture in section 10.3 passes; all values update on edits/deletes |
+| P5  | Alerts              | Inactivity and shortfall/success rules, reactive messages                                                                             | Boundary and recent Science scenarios pass                         |
+| P6  | Usability           | Phone layout, keyboard flow, labels, contrast, empty/error states                                                                     | 320px and desktop checks; no clipping or keyboard trap             |
+| P7  | Release package     | Public repo, live deployment, screenshots, tool list, video, final checks                                                             | Three anonymous links verified before submission                   |
 
 Use one source of truth for sessions and goal. Derive summaries and alerts from that state; do not store duplicate dashboard totals. In each package, review the actual change for data loss and recalculation bugs using DevForge's Ponytail Senior Developer lens. Prioritize reproducible faults over speculative enhancements.
 
@@ -191,29 +209,29 @@ Before a release, run a clean dependency install, typecheck, lint, tests, and pr
 
 These are target checkpoints in **IST**, not a promise of elapsed engineering time. Replan if the official rules or implementation findings change.
 
-| Date | Target state | Exit criterion |
-| --- | --- | --- |
-| 14 Dec | Approve rules and build baseline | Sections 3 and 8 resolved; project installs and runs |
-| 15 Dec | Complete P1–P3 | Records persist and F1–F4 pass on phone and desktop |
-| 16 Dec | Complete P4–P5 | Dashboard and both alerts pass the fixture and boundary tests |
-| 17 Dec | Complete P6 | All six features pass full browser and accessibility review |
-| 18 Dec | Complete P7 draft | Public repo, live link, README/screenshots, and video draft exist |
-| 19 Dec | Final verification and submission | All three anonymous links open; submit before 11:59 PM IST |
+| Date   | Target state                      | Exit criterion                                                    |
+| ------ | --------------------------------- | ----------------------------------------------------------------- |
+| 14 Dec | Approve rules and build baseline  | Sections 3 and 8 resolved; project installs and runs              |
+| 15 Dec | Complete P1–P3                    | Records persist and F1–F4 pass on phone and desktop               |
+| 16 Dec | Complete P4–P5                    | Dashboard and both alerts pass the fixture and boundary tests     |
+| 17 Dec | Complete P6                       | All six features pass full browser and accessibility review       |
+| 18 Dec | Complete P7 draft                 | Public repo, live link, README/screenshots, and video draft exist |
+| 19 Dec | Final verification and submission | All three anonymous links open; submit before 11:59 PM IST        |
 
 The repository is currently **private**. Making it public is a required submission step and should happen only after a source and secret review. Confirm the hosting account and any deployment protection settings before generating the live link. Keep the public app available through at least **27 December 2026**. The explanation video must be no longer than three minutes watched; a 2–3 minute script should allot time to every mandatory feature.
 
 ## 15. Risks, priorities, and decision log
 
-| Risk | Consequence | Mitigation |
-| --- | --- | --- |
-| Wrong rolling week interpretation | Incorrect judging calculations | Use today plus six previous dates everywhere and test boundaries |
-| Date parsing shifts sessions across days | False totals and alerts | Validate local calendar dates and inject `today` into calculations |
-| Local storage write fails or contains bad JSON | Lost entries or blank app | Validate reads, report failed saves, preserve recoverable raw data |
-| Dashboard values are separately stored | Stale chart or alert after edits | Derive every view from current sessions and goal |
-| Phone layout is deferred | Mandatory feature loses marks on small screens | Check 320px width after each UI package |
-| Submission assets start too late | Working app cannot be submitted fully | Complete public link, README, screenshots, and video by 18 Dec target |
+| Risk                                           | Consequence                                    | Mitigation                                                            |
+| ---------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------------------- |
+| Wrong rolling week interpretation              | Incorrect judging calculations                 | Use today plus six previous dates everywhere and test boundaries      |
+| Date parsing shifts sessions across days       | False totals and alerts                        | Validate local calendar dates and inject `today` into calculations    |
+| Local storage write fails or contains bad JSON | Lost entries or blank app                      | Validate reads, report failed saves, preserve recoverable raw data    |
+| Dashboard values are separately stored         | Stale chart or alert after edits               | Derive every view from current sessions and goal                      |
+| Phone layout is deferred                       | Mandatory feature loses marks on small screens | Check 320px width after each UI package                               |
+| Submission assets start too late               | Working app cannot be submitted fully          | Complete public link, README, screenshots, and video by 18 Dec target |
 
-Working decisions as of this draft: single page browser app; React/Vite/TypeScript/Tailwind with selected 21st.dev components; no backend; local storage; custom subjects allowed; seven day rolling window; average confidence for weakest subject; most overdue previously logged subject for the inactivity alert. These are implementation choices made to make the brief executable, not claims about additional official requirements. Any official clarification should update this plan, its test fixtures, and the README together.
+Working decisions as of this draft: small routed browser workspace; React/Vite/TypeScript/Tailwind with local storage and an optional Supabase authentication provider; custom subjects allowed; seven day rolling window; average confidence for weakest subject; most overdue previously logged subject for the inactivity alert. Authentication does not synchronize local sessions. These are implementation choices, not claims about additional official requirements. Any official clarification should update this plan, its test fixtures, and the README together.
 
 ## 16. Student stories and test seam
 
@@ -234,20 +252,20 @@ The highest useful test seam is the complete browser workflow: enter a session, 
 
 ## 17. 21st.dev component plan
 
-StudySprint will use components installed from [21st.dev](https://21st.dev), adapted to the study workflow. The following is the selected set, rather than a list of visual references. Each linked component page identifies its author, license, dependencies, preview, and registry install command. All selected pages currently list an MIT license. Confirm those details against the downloaded source when implementation begins.
+StudySprint uses the [Motion Primitives animated number](https://21st.dev/@ibelick/components/animated-number), adapted for the goal progress figure. Its source notes MIT licensing and the original author; the component supports reduced motion. The earlier proposed set below remains a shortlist of patterns, not a requirement to install all eight packages. For any additional registry component, inspect its current author, license, dependencies, keyboard behavior, and reduced-motion support before copying.
 
-| Component to install | Where StudySprint uses it | Planned adaptation | Dependencies listed by 21st.dev |
-| --- | --- | --- | --- |
-| [shadcn Card](https://21st.dev/@shadcn/components/card) | Weekly total, weakest subject, goal settings, chart container | One consistent card shell with clear title, value, and supporting text | None listed |
-| [shadcn Button](https://21st.dev/@shadcn/components/button) | Add, Save changes, Edit, Delete, Clear filters, Edit goal | Primary action distinct from secondary and destructive actions; 44px phone targets | `@radix-ui/react-slot`, `class-variance-authority` |
-| [shadcn Input](https://21st.dev/@shadcn/components/input) | Date, minutes, custom subject, goal, and date range | Pair with visible native `<label>` and inline error; retain native date/number input behavior | None listed |
-| [shadcn Progress](https://21st.dev/@shadcn/components/progress) | Weekly goal progress bar | Clamp the visual bar to 100%; show actual and target times in adjacent text | `@radix-ui/react-progress` |
-| [haassiib Bar Chart](https://21st.dev/@haassiib/components/bar-chart) | Study minutes by subject | Use its horizontal layout and chart/table toggle; replace demo data with calculated subject totals | `recharts` |
-| [Filter Table](https://21st.dev/@shehryarali8709/components/filter-table) | Saved history and match count | Replace task/status data with sessions; use subject and date range filters, newest first ordering, and row actions | None listed |
-| [shadcn Alert](https://21st.dev/@shadcn/components/alert) | Inactivity and weekly goal messages | Keep both messages readable in text, with clear status and no color only meaning | `class-variance-authority` |
-| [shadcn Alert Dialog](https://21st.dev/@shadcn/components/alert-dialog) | Delete confirmation | Name the session, keep Cancel as the safe focus path, and return focus to history | `@radix-ui/react-alert-dialog` |
+| Component to install                                                      | Where StudySprint uses it                                     | Planned adaptation                                                                                                 | Dependencies listed by 21st.dev                    |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------- |
+| [shadcn Card](https://21st.dev/@shadcn/components/card)                   | Weekly total, weakest subject, goal settings, chart container | One consistent card shell with clear title, value, and supporting text                                             | None listed                                        |
+| [shadcn Button](https://21st.dev/@shadcn/components/button)               | Add, Save changes, Edit, Delete, Clear filters, Edit goal     | Primary action distinct from secondary and destructive actions; 44px phone targets                                 | `@radix-ui/react-slot`, `class-variance-authority` |
+| [shadcn Input](https://21st.dev/@shadcn/components/input)                 | Date, minutes, custom subject, goal, and date range           | Pair with visible native `<label>` and inline error; retain native date/number input behavior                      | None listed                                        |
+| [shadcn Progress](https://21st.dev/@shadcn/components/progress)           | Weekly goal progress bar                                      | Clamp the visual bar to 100%; show actual and target times in adjacent text                                        | `@radix-ui/react-progress`                         |
+| [haassiib Bar Chart](https://21st.dev/@haassiib/components/bar-chart)     | Study minutes by subject                                      | Use its horizontal layout and chart/table toggle; replace demo data with calculated subject totals                 | `recharts`                                         |
+| [Filter Table](https://21st.dev/@shehryarali8709/components/filter-table) | Saved history and match count                                 | Replace task/status data with sessions; use subject and date range filters, newest first ordering, and row actions | None listed                                        |
+| [shadcn Alert](https://21st.dev/@shadcn/components/alert)                 | Inactivity and weekly goal messages                           | Keep both messages readable in text, with clear status and no color only meaning                                   | `class-variance-authority`                         |
+| [shadcn Alert Dialog](https://21st.dev/@shadcn/components/alert-dialog)   | Delete confirmation                                           | Name the session, keep Cancel as the safe focus path, and return focus to history                                  | `@radix-ui/react-alert-dialog`                     |
 
-The shadcn components supply one coherent control and card language. The chart and filter table supply the two app specific patterns. Install only these selected registry components; remove their demo content and any unused variants after integration. Do not add an auth UI, marketing sections, decorative animation, or a large dashboard template. The session form uses the selected Input and Button components plus native labels and a native subject selector, so validation remains under StudySprint's domain rules.
+The selected component supplies one focused animated-number treatment. The session form and history retain native controls and existing custom styling; do not install a large component kit for basic elements. The expanded product uses small editorial data displays rather than template dashboards. Motion supports state and reading flow, and never gates content.
 
 ### 17.1 Composition and responsive behavior
 
@@ -259,95 +277,25 @@ The page layout should follow the student's decision order:
 4. **Distribution:** Subject bars ordered by studied minutes, each with subject name and exact time. Use a useful zero state instead of an empty visualization.
 5. **Action and review:** Session form followed by saved history and filters. On desktop, the form may sit beside history; on a phone, both remain full width in reading order.
 
-Use a restrained education focused Tailwind theme: light background, dark readable text, one primary action color, and a separate attention color with sufficient contrast. Use consistent spacing and type tokens across all installed components. Favor native date and number behavior, visible labels, inline error text, and large touch targets. At 320px width, cards and filters stack, the history table becomes readable rows or cards, and the chart keeps its text/table alternative. Progress, alerts, and chart values must work with a screen reader and with color disabled.
+Use the field-guide palette documented at the top of this plan, the three specified families, visible labels, inline error text, and touch-friendly actions. At 320px width, panels stack and the history remains readable. Progress, alerts, and chart values must work without relying on color or hover. Prefer reduced motion when requested. Google Fonts are remote assets, so verify fallback rendering with network access unavailable.
 
 ### 17.2 Installation and quality gate
 
-1. Initialize Vite, React, TypeScript, Tailwind, and the shadcn registry configuration. Obtain a 21st.dev API key through the user's 21st.dev account when actual installation starts; registry commands require it. Keep the key in the environment only and out of source control.
-2. Install the eight linked components from their 21st.dev registry pages. Inspect the generated files and `package.json` for actual transitive dependencies, imports, and license notices. Record component names, authors, licenses, and all tools/libraries used in README.
-3. Integrate the components with StudySprint data and interactions. Remove demo values, unnecessary variants, and desktop only assumptions. The downloaded component is a starting point, not a finished feature.
+1. Keep the existing Vite, React, TypeScript, Tailwind, and Motion setup; do not request a 21st.dev key for unneeded components.
+2. Retain the adapted animated number. Before adding registry code, inspect its current author, license, dependencies, keyboard behavior, and reduced-motion support.
+3. Integrate each chosen component with StudySprint data and interactions. Remove demo values and desktop-only assumptions; a registry component is a starting point, not a finished feature.
 4. Verify keyboard and screen reader behavior, the 320px layout, contrast, chart/table parity, and delete dialog focus. Test the complete F1–F6 journey after integration.
 
-If a selected component has a license or implementation issue after download, choose a specific MIT alternative from the same 21st.dev catalog and update this section with the reason. The implementation gate is a working, accessible StudySprint interface using actual 21st.dev components. No registry code has been installed yet because this document is the planning deliverable.
+If a selected component has a license or implementation issue after download, choose a specific MIT alternative from the same 21st.dev catalog and update this section with the reason. The animated number is the only current registry component; add others only for a concrete interaction need.
 
-## 18. Implementation runbook: how we start
+## 18. Build and release runbook
 
-When implementation begins, follow this sequence in order. Do not jump directly into styling or optional features.
+The scaffold, local data model, six required planner features, first multi-route design, focus timer, insights, and optional account page now exist. Continue from this repository state; do not recreate the app or change the stored session format without a migration.
 
-### Step 0 — Start clean and record the baseline
+1. **Finish the functional pass.** On `/planner`, add a session and confirm it appears on `/`, `/insights`, and the focus recommendation. Edit, filter, and delete it; confirm the local data and derived views stay correct after refresh. Complete a focus sprint, choose confidence, and save it.
+2. **Finish the accessibility and responsive pass.** Inspect the app at 320px, 375px, tablet, and desktop widths. Check keyboard navigation, 44px touch targets where practical, visible focus, label/error association, contrast, reduced motion, and screen-reader text for every chart mark. Verify all routes on direct entry and refresh.
+3. **Configure optional accounts only when Supabase is ready.** Add the Supabase URL and public anon key as deployment environment variables; enable email and Google providers; set allowed callback URLs. Test sign in, sign up, Google redirect, return path, and sign out. Until then the UI must say auth is not configured and the guest planner must continue to work.
+4. **Prepare a public release.** Build the static site, confirm Vercel's nested-route rewrite, and test anonymous access on the deployed URL. The current Vercel deployment has SSO protection, which conflicts with the competition's no-login judging requirement; do not call it public until that access boundary is resolved. Do not ship auth secrets to the browser or repository.
+5. **Complete the submission package.** Update the README with actual tools, libraries, and 21st.dev attribution; capture final phone and desktop screenshots; record the 2–3 minute explanation; verify the public repository, live URL, and video link. Keep the app available through 27 December 2026 and submit by **19 December 2026, 11:59 PM IST**.
 
-1. Open the imported checkout and confirm the current branch, remote, and clean working tree.
-2. Read `AGENTS.md`, `GLOSSARY.md`, and this plan. Resolve any changed product decision before writing code.
-3. Create an implementation branch from `main`, for example `feat/studysprint-foundation`. Keep each work package in a small commit that can be reviewed or reverted.
-4. Record the starting commit and the commands that pass before changes. If the repo is still empty, the baseline is the first successful scaffold build.
-
-**Done when:** the branch is isolated, the product vocabulary is understood, and the starting state is recorded.
-
-### Step 1 — Scaffold the smallest runnable app
-
-1. Create the Vite React TypeScript app in the repository root; do not create a nested duplicate project.
-2. Add Tailwind and the shadcn registry configuration used by the selected 21st.dev components. Keep the 21st.dev API key in the environment, never in a tracked file.
-3. Add scripts for `dev`, `build`, `preview`, `test`, `lint`, and `typecheck`. Lock the package manager and dependency versions.
-4. Create the app shell with a page title, responsive container, skip link, and a temporary empty state. Add a global error boundary and a visible storage warning region.
-5. Install only the selected 21st.dev components from section 17. Delete demo pages and unused component variants immediately after copying them.
-
-**Done when:** a clean install starts the app, the production build succeeds, the empty app is usable at 320px, and no API key or secret appears in Git.
-
-### Step 2 — Establish the domain before UI wiring
-
-1. Add the `Session`, `Goal`, and persisted `AppState` types from section 10. Keep minutes and goal values in integer minutes internally.
-2. Implement local calendar helpers and pure selectors: date validation, rolling window, filtering, subject summaries, weakest subject, goal progress, inactivity, and message formatting.
-3. Implement versioned local storage with one read/write boundary. Validate loaded JSON; retain a recoverable raw value and show a warning when data is malformed or a write fails.
-4. Write tests first for the section 10.3 fixture, the seven day boundary, invalid dates, confidence ties, shortfalls, goal completion, and the two day/three day inactivity boundary.
-
-**Done when:** domain tests pass independently of React or the current clock, and the storage boundary cannot place invalid records into app state.
-
-### Step 3 — Build the vertical slice: add one session
-
-1. Build the session form with 21st.dev Input and Button components, native date/number behavior, a native subject selector/custom subject input, and visible labels.
-2. Validate on submit and on the relevant blur/change event without erasing valid fields. Focus the first invalid field and connect errors with `aria-describedby`.
-3. On valid submit, normalize the subject, create a stable ID and timestamps, persist the session, reset the form, and show a confirmation message.
-4. Render one history row and the total from the same state so a successful add proves the full data path.
-
-**Done when:** a student can add a valid session, see it immediately, refresh, and see it again; invalid values never enter storage.
-
-### Step 4 — Complete record management and filters
-
-1. Replace the temporary row with the 21st.dev Filter Table pattern adapted for sessions: newest date first, stable tie order, subject filter, inclusive start/end date, match count, and Clear filters.
-2. Add Edit mode using the same form and preserve the session ID. Update `updatedAt` without changing `createdAt`.
-3. Add Delete using the 21st.dev Alert Dialog. Name the record, make Cancel safe and focused first, return focus to the triggering row action, then persist only after confirmation.
-4. Add browser tests for add → reload → edit → filter → delete → reload and confirm all derived values change after each mutation.
-
-**Done when:** F1–F4 work with keyboard and touch, filters do not alter dashboard scope, and no mutation leaves stale state.
-
-### Step 5 — Add goal and dashboard outcomes
-
-1. Add goal editing in a Card using Input and Button. Validate a positive goal with at most one decimal hour and store minutes.
-2. Add the weekly total Card, Progress component, weakest-subject Card, and the selected horizontal Bar Chart. Feed all of them from selectors, never copied totals.
-3. Keep the chart's text/table alternative and exact subject minutes. Show clear empty states for no sessions, no goal, and no matching filter results.
-4. Verify the fixture values by hand and in automated tests before adding visual polish.
-
-**Done when:** the dashboard answers what was studied, where time went, what needs revision, and how far the student is from the target.
-
-### Step 6 — Add reactive smart alerts and responsive polish
-
-1. Use Alert for the inactive-subject message and goal shortfall/success message. Compute them from current state after every add, edit, delete, and goal update.
-2. Check the 320px layout, desktop layout, keyboard order, focus visibility, contrast, reduced motion, screen-reader names, and chart/table parity.
-3. Add fictional sample data only behind an explicit Load sample data action; never seed it silently.
-4. Use Ponytail review criteria to inspect data loss, stale selectors, swallowed storage errors, unnecessary dependencies, and missing high-risk tests. Remove decorative or speculative code that does not support the six features.
-
-**Done when:** all six features pass the acceptance checklist and the page remains understandable without color, hover, animation, or a large screen.
-
-### Step 7 — Release candidate and submission
-
-1. Run the clean install, typecheck, lint, test suite, and production build. Fix failures before deployment.
-2. Inspect the diff and dependency list; search tracked files for secrets and accidental 21st.dev API keys.
-3. Deploy the static app with anonymous access. Test the real URL in an incognito window on phone and desktop widths.
-4. Update README with the app description, six features, screenshots, setup commands, every AI/tool/library used, 21st.dev component authors/licenses, live URL, and video URL.
-5. Record the 2–3 minute demonstration only after the deployed build passes. Verify the three submission links and keep the app live through 27 December 2026.
-
-**Done when:** the public repository, anonymous live app, and accessible video all work from a clean browser and the submission is ready before 19 December 2026, 11:59 PM IST.
-
-### Implementation loop for every package
-
-For each package: write or update a failing behavior test, make the smallest complete change, run the focused test, run typecheck/lint, inspect the mobile result, then commit. After each commit, check the acceptance criterion in this plan. If a package exposes a new product decision, update `GLOSSARY.md`, the decision log, and the affected tests before proceeding.
+**Current verification:** `npm run build` passes TypeScript and the Vite production build. The current release still needs a real browser interaction pass, phone/desktop layout review, configured Google auth verification, and an anonymous deployed-link check.

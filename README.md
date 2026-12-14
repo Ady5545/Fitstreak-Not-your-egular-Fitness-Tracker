@@ -1,26 +1,33 @@
 # StudySprint
 
-StudySprint is a browser based study planner. Log time and confidence by subject, filter or correct past sessions, and track a study goal over today and the previous six days. The dashboard shows study time by subject, the lowest average confidence, and reminders based on the study log.
+StudySprint is a browser-first study workspace for building a realistic study rhythm. It keeps the IAIB 2026 StudySprint requirements at its core and gives students a clear next step, a focus timer, and transparent review insights.
 
 [Open StudySprint](https://studysprint-ady19.vercel.app)
 
-Sessions and the goal are stored in the current browser. The app has no account or server.
+## Study workspace
+
+- **Today (`/`)** — rolling seven-day total, weekly goal, subject distribution, weakest-confidence subject, and responsive reminders.
+- **Study log (`/planner`)** — add, edit, and delete sessions; filter history by subject and inclusive date range.
+- **Insights (`/insights`)** — review recent subject confidence, study rhythm, and a simple explainable revision suggestion based on logged data.
+- **Focus room (`/focus`)** — complete a 15, 25, or 45 minute sprint and save it directly into the study log.
+- **Account (`/login`)** — optional email/password and Google sign-in. Students can use every planner feature as guests.
+
+Sessions and goals remain in the current browser. Authentication does not currently sync study data. Account controls need Supabase URL/key values, email auth, and Google OAuth configuration before they can be used. See `.env.example` and Supabase Auth settings; never commit secrets.
+
+## Design direction
+
+The interface uses an editorial study-field-guide style informed by DevForge UI/UX Pro Max: evergreen `#123426`, warm paper `#f5f3e9`, lime `#d6ef55`, and ink `#18382d`. The session-green direction follows the supplied green-and-lime emblem; ink/paper contrast is 11.49:1 and lime/evergreen is 10.57:1. Exactly three type families set the hierarchy: Playfair Display (display), Source Serif 4 (interface and body), and JetBrains Mono (data labels). Motion is short and purposeful, with reduced-motion support and a static content baseline.
 
 ## Run locally
 
 ```sh
 npm ci
 npm run dev
-npm test
 npm run build
 ```
 
-## Optional accounts
+`npm test` runs the existing domain test suite.
 
-Set the two public client values from `.env.example` in `.env.local` before building. In Supabase Auth, enable email and Google, set the site's URL and allowed redirect URLs, and configure the Google OAuth credentials in Supabase. In Google Cloud, register the callback URL shown in the Supabase Google provider settings. The Google client secret belongs in Supabase only.
+## Stack and attribution
 
-Guests can use the full planner. Signing in establishes an account session. Study data stays in the current browser.
-
-## Tools
-
-StudySprint uses React, TypeScript, Vite, Tailwind CSS, Lucide, Vitest, Motion, and Supabase Auth. The animated goal percentage adapts Julien Thibeaut's MIT licensed Motion Primitives component featured on [21st.dev](https://21st.dev/@ibelick/components/animated-number). Codex assisted with planning and development using DevForge, Matt Pocock's skills, and Ponytail guidance. Vercel hosts the web build.
+React, TypeScript, Vite, Tailwind CSS, Lucide, Motion, Supabase Auth, and Vitest. The goal progress number adapts Julien Thibeaut's MIT-licensed [Motion Primitives animated number](https://21st.dev/@ibelick/components/animated-number). Google Fonts supplies the three type families. Vercel hosts the web build. Codex assisted with planning and implementation using DevForge, Matt Pocock's skills, and Ponytail guidance.
