@@ -38,7 +38,7 @@ These rules make the brief testable. They can be revised if the official guideli
 
 ## 4. Implementation approach
 
-**Proposed stack:** Vite, React, TypeScript, and CSS. Use browser `localStorage` for the goal and sessions. A small custom accessible bar chart is sufficient; add a chart library only if it materially improves the result. Keep calculation functions separate from React components so the date and goal rules can be tested directly. Lock dependencies and document exact setup commands in the README.
+**Proposed stack:** Vite, React, TypeScript, Tailwind CSS, and the selected 21st.dev registry components in section 17. Use browser `localStorage` for the goal and sessions. The selected subject chart uses Recharts. Keep calculation functions separate from React components so the date and goal rules can be tested directly. Lock dependencies and document exact setup commands in the README.
 
 Suggested structure:
 
@@ -48,7 +48,7 @@ src/
   components/        Session form, history, filters, goal, chart, alerts
   domain/            Validation, date handling, aggregates, alert rules
   storage/           Versioned localStorage read/write and recovery
-  styles/            Responsive layout and design tokens
+  styles/            Tailwind theme, responsive layout, design tokens
   test/              Focused unit and interaction tests
 ```
 
@@ -161,7 +161,7 @@ Each package is small enough to review independently. Complete the listed check 
 
 | ID | Deliverable | Implementation tasks | Completion evidence |
 | --- | --- | --- | --- |
-| P0 | Project baseline | Initialize Vite/React/TypeScript, scripts, CSS tokens, test runner, lint/typecheck, README skeleton | Fresh install, build, lint, and typecheck pass |
+| P0 | Project baseline | Initialize Vite/React/TypeScript, Tailwind theme, selected 21st.dev components, scripts, test runner, lint/typecheck, README skeleton | Fresh install, build, lint, and typecheck pass |
 | P1 | Domain and storage | Define types, date helpers, validation, versioned storage, recovery messages | Unit tests for valid/invalid dates, numbers, and corrupt storage |
 | P2 | Form and history | Add, edit, delete, newest first list, confirmation and success feedback | Browser flow passes across refresh and reopened tab |
 | P3 | Filters | Subject and inclusive date range, clear action, matching count | Filter scenarios and empty result state pass |
@@ -213,7 +213,7 @@ The repository is currently **private**. Making it public is a required submissi
 | Phone layout is deferred | Mandatory feature loses marks on small screens | Check 320px width after each UI package |
 | Submission assets start too late | Working app cannot be submitted fully | Complete public link, README, screenshots, and video by 18 Dec target |
 
-Working decisions as of this draft: single page browser app; React/Vite/TypeScript; no backend; local storage; custom subjects allowed; seven day rolling window; average confidence for weakest subject; most overdue previously logged subject for the inactivity alert. These are implementation choices made to make the brief executable, not claims about additional official requirements. Any official clarification should update this plan, its test fixtures, and the README together.
+Working decisions as of this draft: single page browser app; React/Vite/TypeScript/Tailwind with selected 21st.dev components; no backend; local storage; custom subjects allowed; seven day rolling window; average confidence for weakest subject; most overdue previously logged subject for the inactivity alert. These are implementation choices made to make the brief executable, not claims about additional official requirements. Any official clarification should update this plan, its test fixtures, and the README together.
 
 ## 16. Student stories and test seam
 
@@ -232,15 +232,24 @@ These stories describe the observable outcome the implementation must deliver:
 
 The highest useful test seam is the complete browser workflow: enter a session, observe the saved row and dashboard, reload, edit it, filter it, delete it, and observe the recalculated dashboard and alerts. Pure calculation tests support that workflow where calendar boundaries and arithmetic need more precise checks. Tests should assert visible behavior and persisted results, not component internals or implementation details. Keep `GLOSSARY.md` as the shared vocabulary and this plan as the decision and acceptance source.
 
-## 17. Interface direction informed by 21st.dev
+## 17. 21st.dev component plan
 
-Use [21st.dev](https://21st.dev) as a reference catalog during design and implementation. Its public [dashboard](https://21st.dev/community/components/s/dashboard), [form](https://21st.dev/community/components/s/form), and [table](https://21st.dev/community/components/s/table) collections show interaction and layout patterns; they do not define the StudySprint requirements. The current app plan uses plain CSS, so a reference should first be translated into a small local component. If a registry component is later installed, inspect its license, generated code, dependencies, keyboard behavior, phone layout, and README disclosure before accepting it.
+StudySprint will use components installed from [21st.dev](https://21st.dev), adapted to the study workflow. The following is the selected set, rather than a list of visual references. Each linked component page identifies its author, license, dependencies, preview, and registry install command. All selected pages currently list an MIT license. Confirm those details against the downloaded source when implementation begins.
 
-| StudySprint need | 21st.dev reference | Pattern to evaluate | Decision for first build |
+| Component to install | Where StudySprint uses it | Planned adaptation | Dependencies listed by 21st.dev |
 | --- | --- | --- | --- |
-| Weekly total and goal summary | [Statistics Card 2](https://21st.dev/@sean0205/components/statistics-card-2) | Strong number hierarchy, unit and short supporting text | Build a simple metric card locally; show `3h 45m` and the exact rolling date range |
-| Subject chart | [Chart Component](https://21st.dev/@clevision/components/shadcn-studio-chart-component-01) | Group chart and legend under a clear heading | Use a labeled horizontal bar chart with text values; the reference requires Recharts and Base UI, so use it only if the simple chart fails the acceptance checks |
-| Session history filters | [Filter Table](https://21st.dev/@shehryarali8709/components/filter-table) | Visible filter state, matching count, clear action | Use subject/date controls above a readable list; keep Edit and Delete obvious on narrow screens |
+| [shadcn Card](https://21st.dev/@shadcn/components/card) | Weekly total, weakest subject, goal settings, chart container | One consistent card shell with clear title, value, and supporting text | None listed |
+| [shadcn Button](https://21st.dev/@shadcn/components/button) | Add, Save changes, Edit, Delete, Clear filters, Edit goal | Primary action distinct from secondary and destructive actions; 44px phone targets | `@radix-ui/react-slot`, `class-variance-authority` |
+| [shadcn Input](https://21st.dev/@shadcn/components/input) | Date, minutes, custom subject, goal, and date range | Pair with visible native `<label>` and inline error; retain native date/number input behavior | None listed |
+| [shadcn Progress](https://21st.dev/@shadcn/components/progress) | Weekly goal progress bar | Clamp the visual bar to 100%; show actual and target times in adjacent text | `@radix-ui/react-progress` |
+| [haassiib Bar Chart](https://21st.dev/@haassiib/components/bar-chart) | Study minutes by subject | Use its horizontal layout and chart/table toggle; replace demo data with calculated subject totals | `recharts` |
+| [Filter Table](https://21st.dev/@shehryarali8709/components/filter-table) | Saved history and match count | Replace task/status data with sessions; use subject and date range filters, newest first ordering, and row actions | None listed |
+| [shadcn Alert](https://21st.dev/@shadcn/components/alert) | Inactivity and weekly goal messages | Keep both messages readable in text, with clear status and no color only meaning | `class-variance-authority` |
+| [shadcn Alert Dialog](https://21st.dev/@shadcn/components/alert-dialog) | Delete confirmation | Name the session, keep Cancel as the safe focus path, and return focus to history | `@radix-ui/react-alert-dialog` |
+
+The shadcn components supply one coherent control and card language. The chart and filter table supply the two app specific patterns. Install only these selected registry components; remove their demo content and any unused variants after integration. Do not add an auth UI, marketing sections, decorative animation, or a large dashboard template. The session form uses the selected Input and Button components plus native labels and a native subject selector, so validation remains under StudySprint's domain rules.
+
+### 17.1 Composition and responsive behavior
 
 The page layout should follow the student's decision order:
 
@@ -250,6 +259,13 @@ The page layout should follow the student's decision order:
 4. **Distribution:** Subject bars ordered by studied minutes, each with subject name and exact time. Use a useful zero state instead of an empty visualization.
 5. **Action and review:** Session form followed by saved history and filters. On desktop, the form may sit beside history; on a phone, both remain full width in reading order.
 
-Use a restrained education focused style: light background, one dark readable text color, one primary action color, and a separate attention color with sufficient contrast. Set a consistent spacing scale and type hierarchy in CSS. Favor native form controls for date and number input, visible labels, inline error text, and large touch targets. At 320px width, all content must remain within the viewport; cards and filter controls stack. Progress, alerts, and chart values must be understandable with a screen reader and with color disabled. Motion, glass effects, and decorative charts are outside the first release because they do not help the six mandatory tasks.
+Use a restrained education focused Tailwind theme: light background, dark readable text, one primary action color, and a separate attention color with sufficient contrast. Use consistent spacing and type tokens across all installed components. Favor native date and number behavior, visible labels, inline error text, and large touch targets. At 320px width, cards and filters stack, the history table becomes readable rows or cards, and the chart keeps its text/table alternative. Progress, alerts, and chart values must work with a screen reader and with color disabled.
 
-**Design acceptance pass:** Compare the first implemented mobile and desktop screens with the three references for hierarchy and clarity, then test the actual StudySprint flow. Record any copied component author and license in README. The first build currently plans to copy no registry code, so 21st.dev is a planning reference and adds no app dependency or API key.
+### 17.2 Installation and quality gate
+
+1. Initialize Vite, React, TypeScript, Tailwind, and the shadcn registry configuration. Obtain a 21st.dev API key through the user's 21st.dev account when actual installation starts; registry commands require it. Keep the key in the environment only and out of source control.
+2. Install the eight linked components from their 21st.dev registry pages. Inspect the generated files and `package.json` for actual transitive dependencies, imports, and license notices. Record component names, authors, licenses, and all tools/libraries used in README.
+3. Integrate the components with StudySprint data and interactions. Remove demo values, unnecessary variants, and desktop only assumptions. The downloaded component is a starting point, not a finished feature.
+4. Verify keyboard and screen reader behavior, the 320px layout, contrast, chart/table parity, and delete dialog focus. Test the complete F1–F6 journey after integration.
+
+If a selected component has a license or implementation issue after download, choose a specific MIT alternative from the same 21st.dev catalog and update this section with the reason. The implementation gate is a working, accessible StudySprint interface using actual 21st.dev components. No registry code has been installed yet because this document is the planning deliverable.
