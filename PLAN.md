@@ -95,3 +95,122 @@ Run focused automated tests for validation, date boundaries, aggregation, storag
 4. Choose the hosting account and domain for the public app. Deployment must allow anonymous access.
 
 After all six required features pass, optional work can be considered in this order: study streak, exam countdown, focus timer, then a data based study coach. None is part of the required release gate.
+
+## 9. Screen and interaction specification
+
+This is a single page app. Navigation should be a short set of anchor links or a compact header; the student should not need to learn a multi-page workflow.
+
+### 9.1 Dashboard, first screen
+
+Show a heading that identifies the rolling date range, the total studied time, goal progress in both text and a progress bar, the subject time chart, the weakest subject card, and an alerts area. When there is no data, explain how to add a first session and avoid empty chart axes or a fake weakest subject. When there is data but no goal, show studied time and invite the student to set a goal. Long subject names and values must wrap without horizontal scrolling.
+
+### 9.2 Log and edit session
+
+Use the same form for create and edit, with clearly different button text: “Add session” or “Save changes.” Date defaults to today when adding. Subject is selected from starter options or entered as custom text. Minutes is entered as a whole number; confidence uses a labeled 1–5 control with a short explanation of low versus high. The form retains valid entries when one field fails validation. After a successful save, show a brief confirmation and update the dashboard and history in the same render. Canceling edit restores normal add mode without changing stored data.
+
+### 9.3 Saved history and filters
+
+Show date, subject, minutes, confidence, and Edit/Delete actions on every record. Sort by session date descending, then creation time descending, then ID for stable ties. Offer subject and inclusive start/end date filters, a visible Clear filters action, and a count of matches. An empty filter result says “No sessions match these filters,” which is distinct from no saved sessions. Edit and delete still work on filtered rows. Deletion uses a confirmation that names the session; cancel leaves everything intact.
+
+### 9.4 Goal settings
+
+The goal control accepts positive hours with at most one decimal place. Show the current saved value and allow changing it without losing sessions. On save, update progress and the goal alert immediately. Use a concise explanation: “Progress uses today and the previous six days.”
+
+## 10. Data and calculation contracts
+
+### 10.1 Storage format
+
+Use a single key such as `studysprint:v1` containing `{ version: 1, sessions: Session[], goalMinutes: number | null }`. Centralize reading and writing behind `loadState()` and `saveState()`. Validate every loaded field at runtime because local storage can be manually edited or become corrupt. Never render unsanitized HTML from a subject string. If the JSON is corrupt or has an unsupported version, keep the raw value recoverable until the student explicitly resets it; show a clear recovery message. If storage is blocked or full, keep the current in-memory session and show that it will not survive refresh until saving works. Do not claim persistence when a write fails.
+
+The app starts with an empty personal log. For demonstration, offer an explicit “Load sample data” action using fictional sessions, followed by an explicit “Clear sample data” or full reset path. Sample data must never silently mix with real student entries. This supports judging without pretending the demo records are the student's own.
+
+### 10.2 Pure domain functions
+
+Implement the following as pure functions that accept `today` explicitly, so tests do not depend on the clock:
+
+| Function | Inputs | Output and rule |
+| --- | --- | --- |
+| `validateSession` | Form values, local today | Field errors or a normalized session payload |
+| `rollingWindow` | Local today | Inclusive start and end `YYYY-MM-DD` dates |
+| `sessionsInWindow` | Sessions, local today | All sessions dated within the rolling window |
+| `summarizeSubjects` | Window sessions | Minutes and average confidence per normalized subject |
+| `weakestSubject` | Subject summaries | Lowest average confidence, with section 3 tie rules |
+| `goalProgress` | Window minutes, goal minutes | Actual minutes, remaining minutes, uncapped percentage, capped bar percentage |
+| `inactiveSubjects` | All sessions, local today | Previously logged subjects last studied at least 3 calendar days ago |
+| `filterHistory` | All sessions, subject/start/end | Sorted records matching inclusive filters |
+
+Avoid parsing `YYYY-MM-DD` with UTC conversion for day comparisons. Validate calendar components and compare normalized date strings or local date ordinals. The calendar day difference must remain correct across month/year boundaries and daylight saving changes. Calculate from minutes, then format to hours and minutes so a 30 minute gap never becomes “0 hours short.”
+
+### 10.3 Example fixture for review
+
+With local today set to **14 December 2026**, a 10 hour goal, and these fictional sessions:
+
+| Date | Subject | Minutes | Confidence |
+| --- | --- | ---: | ---: |
+| 14 Dec | Maths | 45 | 3 |
+| 12 Dec | English | 30 | 4 |
+| 11 Dec | Science | 60 | 2 |
+| 8 Dec | Maths | 90 | 2 |
+| 7 Dec | Science | 120 | 1 |
+
+The rolling window is 8–14 December. It includes 225 minutes (3 hours 45 minutes), excludes the 7 December session, and leaves 375 minutes (6 hours 15 minutes) to the goal. Maths totals 135 minutes; English totals 30; Science totals 60. Science is the weakest subject at confidence 2. Science was last studied three calendar days ago, so the inactivity reminder appears. Adding a 14 December Science session removes that reminder and updates the total, chart, weakest subject calculation, and goal gap. This fixture is a required automated test and a useful demo scenario.
+
+## 11. Detailed work packages
+
+Each package is small enough to review independently. Complete the listed check before moving to the next package.
+
+| ID | Deliverable | Implementation tasks | Completion evidence |
+| --- | --- | --- | --- |
+| P0 | Project baseline | Initialize Vite/React/TypeScript, scripts, CSS tokens, test runner, lint/typecheck, README skeleton | Fresh install, build, lint, and typecheck pass |
+| P1 | Domain and storage | Define types, date helpers, validation, versioned storage, recovery messages | Unit tests for valid/invalid dates, numbers, and corrupt storage |
+| P2 | Form and history | Add, edit, delete, newest first list, confirmation and success feedback | Browser flow passes across refresh and reopened tab |
+| P3 | Filters | Subject and inclusive date range, clear action, matching count | Filter scenarios and empty result state pass |
+| P4 | Goal and aggregates | Goal editor, seven day total, subject chart, weakest subject, progress | Fixture in section 10.3 passes; all values update on edits/deletes |
+| P5 | Alerts | Inactivity and shortfall/success rules, reactive messages | Boundary and recent Science scenarios pass |
+| P6 | Usability | Phone layout, keyboard flow, labels, contrast, empty/error states | 320px and desktop checks; no clipping or keyboard trap |
+| P7 | Release package | Public repo, live deployment, screenshots, tool list, video, final checks | Three anonymous links verified before submission |
+
+Use one source of truth for sessions and goal. Derive summaries and alerts from that state; do not store duplicate dashboard totals. In each package, review the actual change for data loss and recalculation bugs using DevForge's Ponytail Senior Developer lens. Prioritize reproducible faults over speculative enhancements.
+
+## 12. Acceptance checklist by required feature
+
+- **F1 Add:** Required fields are labeled; blank subject, whitespace only subject, zero/negative/decimal/nonfinite minutes, confidence outside 1–5, nonexistent date such as 31 February, and future date are rejected. A valid session saves once and is immediately visible.
+- **F2 History:** Every saved record is visible newest first. Reload and browser reopening retain records in the same browser profile. The UI explains that data is local to that browser and may be lost if browser storage is cleared.
+- **F3 Edit/delete:** Every row has working controls. Edit prefills the complete record and preserves its ID. Delete confirmation can be canceled. Confirmed changes update history, total, chart, weakest subject, progress, and alerts immediately.
+- **F4 Filter:** Student can combine a subject filter and inclusive date range. Invalid date range is explained. Clear restores all records. Filtering does not silently change dashboard scope.
+- **F5 Goal/dashboard:** Student can set and change a valid goal. Total uses exactly seven inclusive local calendar dates. Chart labels and numbers match data. Weakest subject and progress follow section 3. Bar and text remain useful at zero and over 100%.
+- **F6 Alerts:** At least one date based reminder and one goal message appear when applicable. Adding, editing, or deleting a relevant session or changing the goal updates them without refresh. Empty data does not produce misleading warnings.
+
+## 13. Verification and release gates
+
+Automated tests should cover pure domain rules and storage validation, especially the fixture above, month/year boundaries, equal confidence tie rules, zero or exceeded goal, and the 2 day versus 3 day inactivity boundary. A browser test should cover add → reload → edit → filter → delete → reload. Manual review should use a 320px phone viewport and a desktop viewport, keyboard only navigation, readable focus indicators, chart text alternatives, and no horizontal overflow. Verify the same behavior in a clean browser profile; local storage from development must not hide empty state bugs.
+
+Before a release, run a clean dependency install, typecheck, lint, tests, and production build using the commands recorded in README. Inspect the built app through its real public URL in an incognito window on phone and desktop sizes. Check that a refresh on a nested route does not fail; a single page at `/` avoids this issue. Test fresh entry, refresh persistence, editing, deletion, and alerts on the deployed build. Capture evidence or screenshots only after the final deployed build passes.
+
+## 14. Calendar and submission plan
+
+These are target checkpoints in **IST**, not a promise of elapsed engineering time. Replan if the official rules or implementation findings change.
+
+| Date | Target state | Exit criterion |
+| --- | --- | --- |
+| 14 Dec | Approve rules and build baseline | Sections 3 and 8 resolved; project installs and runs |
+| 15 Dec | Complete P1–P3 | Records persist and F1–F4 pass on phone and desktop |
+| 16 Dec | Complete P4–P5 | Dashboard and both alerts pass the fixture and boundary tests |
+| 17 Dec | Complete P6 | All six features pass full browser and accessibility review |
+| 18 Dec | Complete P7 draft | Public repo, live link, README/screenshots, and video draft exist |
+| 19 Dec | Final verification and submission | All three anonymous links open; submit before 11:59 PM IST |
+
+The repository is currently **private**. Making it public is a required submission step and should happen only after a source and secret review. Confirm the hosting account and any deployment protection settings before generating the live link. Keep the public app available through at least **27 December 2026**. The explanation video must be no longer than three minutes watched; a 2–3 minute script should allot time to every mandatory feature.
+
+## 15. Risks, priorities, and decision log
+
+| Risk | Consequence | Mitigation |
+| --- | --- | --- |
+| Wrong rolling week interpretation | Incorrect judging calculations | Use today plus six previous dates everywhere and test boundaries |
+| Date parsing shifts sessions across days | False totals and alerts | Validate local calendar dates and inject `today` into calculations |
+| Local storage write fails or contains bad JSON | Lost entries or blank app | Validate reads, report failed saves, preserve recoverable raw data |
+| Dashboard values are separately stored | Stale chart or alert after edits | Derive every view from current sessions and goal |
+| Phone layout is deferred | Mandatory feature loses marks on small screens | Check 320px width after each UI package |
+| Submission assets start too late | Working app cannot be submitted fully | Complete public link, README, screenshots, and video by 18 Dec target |
+
+Working decisions as of this draft: single page browser app; React/Vite/TypeScript; no backend; local storage; custom subjects allowed; seven day rolling window; average confidence for weakest subject; most overdue previously logged subject for the inactivity alert. These are implementation choices made to make the brief executable, not claims about additional official requirements. Any official clarification should update this plan, its test fixtures, and the README together.
