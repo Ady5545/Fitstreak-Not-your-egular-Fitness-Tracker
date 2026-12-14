@@ -231,3 +231,25 @@ These stories describe the observable outcome the implementation must deliver:
 10. As a judge opening the live link, I want the app to work without credentials and allow a clean demonstration with fictional data.
 
 The highest useful test seam is the complete browser workflow: enter a session, observe the saved row and dashboard, reload, edit it, filter it, delete it, and observe the recalculated dashboard and alerts. Pure calculation tests support that workflow where calendar boundaries and arithmetic need more precise checks. Tests should assert visible behavior and persisted results, not component internals or implementation details. Keep `GLOSSARY.md` as the shared vocabulary and this plan as the decision and acceptance source.
+
+## 17. Interface direction informed by 21st.dev
+
+Use [21st.dev](https://21st.dev) as a reference catalog during design and implementation. Its public [dashboard](https://21st.dev/community/components/s/dashboard), [form](https://21st.dev/community/components/s/form), and [table](https://21st.dev/community/components/s/table) collections show interaction and layout patterns; they do not define the StudySprint requirements. The current app plan uses plain CSS, so a reference should first be translated into a small local component. If a registry component is later installed, inspect its license, generated code, dependencies, keyboard behavior, phone layout, and README disclosure before accepting it.
+
+| StudySprint need | 21st.dev reference | Pattern to evaluate | Decision for first build |
+| --- | --- | --- | --- |
+| Weekly total and goal summary | [Statistics Card 2](https://21st.dev/@sean0205/components/statistics-card-2) | Strong number hierarchy, unit and short supporting text | Build a simple metric card locally; show `3h 45m` and the exact rolling date range |
+| Subject chart | [Chart Component](https://21st.dev/@clevision/components/shadcn-studio-chart-component-01) | Group chart and legend under a clear heading | Use a labeled horizontal bar chart with text values; the reference requires Recharts and Base UI, so use it only if the simple chart fails the acceptance checks |
+| Session history filters | [Filter Table](https://21st.dev/@shehryarali8709/components/filter-table) | Visible filter state, matching count, clear action | Use subject/date controls above a readable list; keep Edit and Delete obvious on narrow screens |
+
+The page layout should follow the student's decision order:
+
+1. **Top:** Title, rolling week range, and one prominent “Log a session” action. On a phone this scrolls or focuses the form rather than opening a crowded overlay.
+2. **Progress:** Weekly time and goal in a compact card; one progress bar with numeric text and a visible “Edit goal” control.
+3. **Attention:** Weakest subject and smart alerts, using plain language. Keep the overdue subject and goal gap visually distinct without relying on color alone.
+4. **Distribution:** Subject bars ordered by studied minutes, each with subject name and exact time. Use a useful zero state instead of an empty visualization.
+5. **Action and review:** Session form followed by saved history and filters. On desktop, the form may sit beside history; on a phone, both remain full width in reading order.
+
+Use a restrained education focused style: light background, one dark readable text color, one primary action color, and a separate attention color with sufficient contrast. Set a consistent spacing scale and type hierarchy in CSS. Favor native form controls for date and number input, visible labels, inline error text, and large touch targets. At 320px width, all content must remain within the viewport; cards and filter controls stack. Progress, alerts, and chart values must be understandable with a screen reader and with color disabled. Motion, glass effects, and decorative charts are outside the first release because they do not help the six mandatory tasks.
+
+**Design acceptance pass:** Compare the first implemented mobile and desktop screens with the three references for hierarchy and clarity, then test the actual StudySprint flow. Record any copied component author and license in README. The first build currently plans to copy no registry code, so 21st.dev is a planning reference and adds no app dependency or API key.
