@@ -214,3 +214,20 @@ The repository is currently **private**. Making it public is a required submissi
 | Submission assets start too late | Working app cannot be submitted fully | Complete public link, README, screenshots, and video by 18 Dec target |
 
 Working decisions as of this draft: single page browser app; React/Vite/TypeScript; no backend; local storage; custom subjects allowed; seven day rolling window; average confidence for weakest subject; most overdue previously logged subject for the inactivity alert. These are implementation choices made to make the brief executable, not claims about additional official requirements. Any official clarification should update this plan, its test fixtures, and the README together.
+
+## 16. Student stories and test seam
+
+These stories describe the observable outcome the implementation must deliver:
+
+1. As a student, I want to log the date, subject, minutes, and confidence of a session so that I can see where my study time went.
+2. As a student, I want invalid entries explained beside the relevant field so that I can correct them without losing valid input.
+3. As a student, I want my sessions to remain after refresh or reopening the browser so that my record is useful across days.
+4. As a student, I want to correct or remove any session so that mistakes do not distort my progress.
+5. As a student, I want to find sessions by subject and date range so that I can review a particular period or subject.
+6. As a student, I want to set my weekly hours goal so that I can compare actual effort with my target.
+7. As a student, I want to see study time by subject and my lowest confidence subject so that I can decide what to revise next.
+8. As a student, I want an inactivity reminder and an accurate remaining goal message so that I can act on current information.
+9. As a student using a phone, I want every required action and value to remain readable and operable on a small screen.
+10. As a judge opening the live link, I want the app to work without credentials and allow a clean demonstration with fictional data.
+
+The highest useful test seam is the complete browser workflow: enter a session, observe the saved row and dashboard, reload, edit it, filter it, delete it, and observe the recalculated dashboard and alerts. Pure calculation tests support that workflow where calendar boundaries and arithmetic need more precise checks. Tests should assert visible behavior and persisted results, not component internals or implementation details. Keep `GLOSSARY.md` as the shared vocabulary and this plan as the decision and acceptance source.
