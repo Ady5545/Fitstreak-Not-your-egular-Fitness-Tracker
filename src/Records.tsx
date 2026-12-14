@@ -49,9 +49,7 @@ export default function Records({ sessions, today, onAdd, onUpdate, onDelete }: 
 
   return <section className="records" aria-label="Study sessions">
     <div className="records-form-card" id="session-form">
-      <p className="records-eyebrow">YOUR STUDY JOURNAL</p>
       <h2>{editing ? 'Edit session' : 'Log a session'}</h2>
-      <p className="records-intro">A quick note today makes your progress clearer tomorrow.</p>
       <form onSubmit={submit} noValidate>
         <div className="records-fields">
           <label>Date <input type="date" required max={today} value={draft.date} onChange={(e) => setDraft({ ...draft, date: e.target.value })} /></label>
@@ -68,7 +66,7 @@ export default function Records({ sessions, today, onAdd, onUpdate, onDelete }: 
       </form>
     </div>
     <div className="records-history-card">
-      <div className="records-history-title"><div><p className="records-eyebrow">THE FULL PICTURE</p><h2>Study history</h2></div><span>{filtered.length} {filtered.length === 1 ? 'session' : 'sessions'}</span></div>
+      <div className="records-history-title"><h2>Study history</h2><span>{filtered.length} {filtered.length === 1 ? 'session' : 'sessions'}</span></div>
       <div className="records-filters">
         <label>Subject <select value={subjectFilter} onChange={(e) => setSubjectFilter(e.target.value)}><option value="">All subjects</option>{subjects.map((s) => <option key={s}>{s}</option>)}</select></label>
         <label>From <input type="date" value={from} max={to || today} onChange={(e) => setFrom(e.target.value)} /></label>

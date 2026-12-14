@@ -15,6 +15,12 @@ npm test
 npm run build
 ```
 
+## Optional accounts
+
+Set the two public client values from `.env.example` in `.env.local` before building. In Supabase Auth, enable email and Google, set the site's URL and allowed redirect URLs, and configure the Google OAuth credentials in Supabase. In Google Cloud, register the callback URL shown in the Supabase Google provider settings. The Google client secret belongs in Supabase only.
+
+Guests can use the full planner. Signing in establishes an account session. Study data stays in the current browser.
+
 ## Tools
 
-StudySprint uses React, TypeScript, Vite, Tailwind CSS, Lucide icons, and Vitest. Codex assisted with planning and development using DevForge, Matt Pocock's skills, and Ponytail guidance. 21st.dev informed component selection. The current implementation uses local UI components because the registry requires authenticated access. Vercel hosts the web build.
+StudySprint uses React, TypeScript, Vite, Tailwind CSS, Lucide, Vitest, Motion, and Supabase Auth. The animated goal percentage adapts Julien Thibeaut's MIT licensed Motion Primitives component featured on [21st.dev](https://21st.dev/@ibelick/components/animated-number). Codex assisted with planning and development using DevForge, Matt Pocock's skills, and Ponytail guidance. Vercel hosts the web build.

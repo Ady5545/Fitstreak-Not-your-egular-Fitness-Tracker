@@ -33,7 +33,6 @@ export default function Dashboard({ sessions, goalMinutes, onSaveGoal, today }: 
     <section className="study-dashboard" aria-labelledby="dashboard-title">
       <div className="dashboard-heading">
         <div>
-          <p className="dashboard-eyebrow">Your week at a glance</p>
           <h2 id="dashboard-title">Study overview</h2>
           <p>Today and the previous six days</p>
         </div>
@@ -62,7 +61,7 @@ export default function Dashboard({ sessions, goalMinutes, onSaveGoal, today }: 
             {editingGoal ? 'Cancel' : goalMinutes ? 'Edit goal' : 'Set goal'}
           </button>
         </div>
-        {goalMinutes ? <><progress max="100" value={Math.min(100, stats.progressPercent ?? 0)} aria-label="Weekly goal progress" /><p className="dashboard-progress-copy">{Math.round(stats.progressPercent ?? 0)}% complete</p></> : <p>Pick the hours you want to study over any seven day period.</p>}
+        {goalMinutes ? <><progress max="100" value={stats.progressPercent ?? 0} aria-label="Weekly goal progress" /><p className="dashboard-progress-copy"><AnimatedNumber value={Math.round(stats.progressPercent ?? 0)} />% complete</p></> : <p>Pick how many hours you want to study in seven days.</p>}
         {editingGoal && <form className="dashboard-goal-form" onSubmit={saveGoal} noValidate>
           <label htmlFor="weekly-goal">Hours per week</label>
           <div><input id="weekly-goal" type="number" min="0.1" max="168" step="0.1" value={goalInput} onChange={(event) => setGoalInput(event.target.value)} aria-describedby={goalError ? 'goal-error' : undefined} aria-invalid={Boolean(goalError)} /><button type="submit">Save goal</button></div>
@@ -90,3 +89,4 @@ export default function Dashboard({ sessions, goalMinutes, onSaveGoal, today }: 
     </section>
   )
 }
+import { AnimatedNumber } from './AnimatedNumber'
