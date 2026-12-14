@@ -12,13 +12,13 @@ Routes now planned and implemented:
 - `/planner` — add/edit/delete sessions and filter study history.
 - `/insights` — transparent summaries derived from the student's own recent sessions, including a lowest-confidence revision suggestion and weekly rhythm chart.
 - `/focus` — 15, 25, or 45 minute focus sprint; a completed sprint is added to the same study log after the student names its subject and saves it.
-- `/login` — optional email/password and Google sign-in page. Guest access remains complete. Auth controls are disabled until Supabase URL/key and Google provider settings are configured. Account sign-in does not imply cloud sync; the session log remains browser-local.
+- `/login` — optional Firebase email/password and Google sign-in page. Guest access remains complete. Auth controls are disabled until the Firebase web config and providers are configured. Account sign-in does not imply cloud sync; the session log remains browser-local.
 
 Visual system: an editorial “study field guide” direction with deep evergreen `#123426`, warm paper `#f5f3e9`, leaf lime `#d6ef55`, and high-contrast ink `#18382d`. Use exactly three type families: Playfair Display for display, Source Serif 4 for interface/body, and JetBrains Mono for compact labels and data. The UI/UX Pro Max targeted typography search returned this editorial triple stack. Its color search identified session green for study tools; the palette follows the supplied green/lime book emblem, with 10.57:1 lime/evergreen and 11.49:1 ink/paper contrast. Motion is limited to short page entrance, a scroll-view reveal where supported, active timer progress, and progress changes; essential content remains visible, and reduced-motion preferences are honored.
 
 Existing work includes the Motion Primitives animated number (MIT, featured on 21st.dev) and Lucide icons. New registry dependencies are not required for the route expansion. The bespoke timer and chart use the already-installed stack. The older proposed eight-component registry install list below is a reference inventory, not an unfulfilled blocker; retain only the registry component actually adapted and avoid copying components whose dependencies and interactions add no value.
 
-Next implementation order: finish route and auth configuration checks; review the 320px and desktop layouts; verify focus timer completion, persistence, edit/delete and alert recalculation; resolve the currently protected Vercel deployment's anonymous-access requirement; then prepare the submission video and screenshots before the **19 December 2026, 11:59 PM IST** deadline. Do not describe Google authentication as live until Supabase and Google OAuth are configured and exercised.
+Next implementation order: finish route and auth configuration checks; review the 320px and desktop layouts; verify focus timer completion, persistence, edit/delete and alert recalculation; resolve the currently protected Vercel deployment's anonymous-access requirement; then prepare the submission video and screenshots before the **19 December 2026, 11:59 PM IST** deadline. Do not describe Google authentication as live until Firebase and Google provider settings are configured and exercised.
 
 ## 1. Outcome and scope
 
@@ -56,7 +56,7 @@ These rules make the brief testable. They can be revised if the official guideli
 
 ## 4. Implementation approach
 
-**Stack:** Vite, React, TypeScript, Tailwind CSS, and the existing 21st.dev animated-number component. Use browser `localStorage` for the goal and sessions. Labeled CSS bars display subject time without a charting dependency. Keep calculation functions separate from React components so date and goal rules can be tested directly. Optional Supabase authentication does not synchronize sessions.
+**Stack:** Vite, React, TypeScript, Tailwind CSS, Firebase Auth, and the existing 21st.dev animated-number component. Use browser `localStorage` for the goal and sessions. Labeled CSS bars display subject time without a charting dependency. Keep calculation functions separate from React components so date and goal rules can be tested directly. Optional Firebase authentication does not synchronize sessions.
 
 Suggested structure:
 
@@ -231,7 +231,7 @@ The repository is currently **private**. Making it public is a required submissi
 | Phone layout is deferred                       | Mandatory feature loses marks on small screens | Check 320px width after each UI package                               |
 | Submission assets start too late               | Working app cannot be submitted fully          | Complete public link, README, screenshots, and video by 18 Dec target |
 
-Working decisions as of this draft: small routed browser workspace; React/Vite/TypeScript/Tailwind with local storage and an optional Supabase authentication provider; custom subjects allowed; seven day rolling window; average confidence for weakest subject; most overdue previously logged subject for the inactivity alert. Authentication does not synchronize local sessions. These are implementation choices, not claims about additional official requirements. Any official clarification should update this plan, its test fixtures, and the README together.
+Working decisions as of this draft: small routed browser workspace; React/Vite/TypeScript/Tailwind with local storage and an optional Firebase Authentication provider; custom subjects allowed; seven day rolling window; average confidence for weakest subject; most overdue previously logged subject for the inactivity alert. Authentication does not synchronize local sessions. These are implementation choices, not claims about additional official requirements. Any official clarification should update this plan, its test fixtures, and the README together.
 
 ## 16. Student stories and test seam
 
@@ -294,7 +294,7 @@ The scaffold, local data model, six required planner features, first multi-route
 
 1. **Finish the functional pass.** On `/planner`, add a session and confirm it appears on `/`, `/insights`, and the focus recommendation. Edit, filter, and delete it; confirm the local data and derived views stay correct after refresh. Complete a focus sprint, choose confidence, and save it.
 2. **Finish the accessibility and responsive pass.** Inspect the app at 320px, 375px, tablet, and desktop widths. Check keyboard navigation, 44px touch targets where practical, visible focus, label/error association, contrast, reduced motion, and screen-reader text for every chart mark. Verify all routes on direct entry and refresh.
-3. **Configure optional accounts only when Supabase is ready.** Add the Supabase URL and public anon key as deployment environment variables; enable email and Google providers; set allowed callback URLs. Test sign in, sign up, Google redirect, return path, and sign out. Until then the UI must say auth is not configured and the guest planner must continue to work.
+3. **Configure optional accounts only when Firebase is ready.** Add the six Firebase web config values as deployment environment variables; enable Email/Password and Google providers; add the deployment domain to Authorized domains. Test sign in, sign up, Google popup, return path, and sign out. Until then the UI must say auth is not configured and the guest planner must continue to work.
 4. **Prepare a public release.** Build the static site, confirm Vercel's nested-route rewrite, and test anonymous access on the deployed URL. The current Vercel deployment has SSO protection, which conflicts with the competition's no-login judging requirement; do not call it public until that access boundary is resolved. Do not ship auth secrets to the browser or repository.
 5. **Complete the submission package.** Update the README with actual tools, libraries, and 21st.dev attribution; capture final phone and desktop screenshots; record the 2–3 minute explanation; verify the public repository, live URL, and video link. Keep the app available through 27 December 2026 and submit by **19 December 2026, 11:59 PM IST**.
 

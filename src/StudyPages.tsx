@@ -565,7 +565,7 @@ export function AccountPage() {
             <>
               <p className="account-hint">
                 {authConfigured
-                  ? "Your account session is handled securely by Supabase. Your study log stays in this browser."
+                  ? "Your account session is handled securely by Firebase. Your study log stays in this browser."
                   : "Accounts are not enabled on this deployment yet. You can still use every planner feature without signing in."}
               </p>
               <div className="account-tabs">
