@@ -2,6 +2,8 @@
 
 StudySprint is a browser based study planner. Log time and confidence by subject, filter or correct past sessions, and track a study goal over today and the previous six days. The dashboard shows study time by subject, the lowest average confidence, and reminders based on the study log.
 
+[Open StudySprint](https://studysprint-ady19.vercel.app)
+
 Sessions and the goal are stored in the current browser. The app has no account or server.
 
 ## Run locally

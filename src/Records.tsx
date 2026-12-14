@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import type { Session } from './domain'
+import { normalizeSubject, validateSession, type Session } from './domain'
 import './Records.css'
 
 type Draft = Pick<Session, 'date' | 'subject' | 'minutes' | 'confidence'>
@@ -27,18 +27,12 @@ export default function Records({ sessions, today, onAdd, onUpdate, onDelete }: 
 
   function submit(event: FormEvent) {
     event.preventDefault()
-    const subject = draft.subject.trim()
-    const date = draft.date
-    const minutes = Number(draft.minutes)
-    const confidence = Number(draft.confidence)
-    const parsed = new Date(`${date}T12:00:00`)
-    if (!subject || !/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(parsed.getTime()) ||
-      `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, '0')}-${String(parsed.getDate()).padStart(2, '0')}` !== date || date > today ||
-      !Number.isInteger(minutes) || minutes <= 0 || !Number.isInteger(confidence) || confidence < 1 || confidence > 5) {
-      setError('Enter a valid date, subject, positive whole minutes, and confidence from 1 to 5.')
+    const clean = { ...draft, subject: normalizeSubject(draft.subject) }
+    const [firstError] = Object.values(validateSession(clean, today))
+    if (firstError) {
+      setError(firstError)
       return
     }
-    const clean = { date, subject, minutes, confidence }
     if (editing) onUpdate(editing, clean)
     else onAdd(clean)
     setDraft(initial(today))
