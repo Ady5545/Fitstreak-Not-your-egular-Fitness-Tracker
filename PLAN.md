@@ -269,3 +269,85 @@ Use a restrained education focused Tailwind theme: light background, dark readab
 4. Verify keyboard and screen reader behavior, the 320px layout, contrast, chart/table parity, and delete dialog focus. Test the complete F1–F6 journey after integration.
 
 If a selected component has a license or implementation issue after download, choose a specific MIT alternative from the same 21st.dev catalog and update this section with the reason. The implementation gate is a working, accessible StudySprint interface using actual 21st.dev components. No registry code has been installed yet because this document is the planning deliverable.
+
+## 18. Implementation runbook: how we start
+
+When implementation begins, follow this sequence in order. Do not jump directly into styling or optional features.
+
+### Step 0 — Start clean and record the baseline
+
+1. Open the imported checkout and confirm the current branch, remote, and clean working tree.
+2. Read `AGENTS.md`, `GLOSSARY.md`, and this plan. Resolve any changed product decision before writing code.
+3. Create an implementation branch from `main`, for example `feat/studysprint-foundation`. Keep each work package in a small commit that can be reviewed or reverted.
+4. Record the starting commit and the commands that pass before changes. If the repo is still empty, the baseline is the first successful scaffold build.
+
+**Done when:** the branch is isolated, the product vocabulary is understood, and the starting state is recorded.
+
+### Step 1 — Scaffold the smallest runnable app
+
+1. Create the Vite React TypeScript app in the repository root; do not create a nested duplicate project.
+2. Add Tailwind and the shadcn registry configuration used by the selected 21st.dev components. Keep the 21st.dev API key in the environment, never in a tracked file.
+3. Add scripts for `dev`, `build`, `preview`, `test`, `lint`, and `typecheck`. Lock the package manager and dependency versions.
+4. Create the app shell with a page title, responsive container, skip link, and a temporary empty state. Add a global error boundary and a visible storage warning region.
+5. Install only the selected 21st.dev components from section 17. Delete demo pages and unused component variants immediately after copying them.
+
+**Done when:** a clean install starts the app, the production build succeeds, the empty app is usable at 320px, and no API key or secret appears in Git.
+
+### Step 2 — Establish the domain before UI wiring
+
+1. Add the `Session`, `Goal`, and persisted `AppState` types from section 10. Keep minutes and goal values in integer minutes internally.
+2. Implement local calendar helpers and pure selectors: date validation, rolling window, filtering, subject summaries, weakest subject, goal progress, inactivity, and message formatting.
+3. Implement versioned local storage with one read/write boundary. Validate loaded JSON; retain a recoverable raw value and show a warning when data is malformed or a write fails.
+4. Write tests first for the section 10.3 fixture, the seven day boundary, invalid dates, confidence ties, shortfalls, goal completion, and the two day/three day inactivity boundary.
+
+**Done when:** domain tests pass independently of React or the current clock, and the storage boundary cannot place invalid records into app state.
+
+### Step 3 — Build the vertical slice: add one session
+
+1. Build the session form with 21st.dev Input and Button components, native date/number behavior, a native subject selector/custom subject input, and visible labels.
+2. Validate on submit and on the relevant blur/change event without erasing valid fields. Focus the first invalid field and connect errors with `aria-describedby`.
+3. On valid submit, normalize the subject, create a stable ID and timestamps, persist the session, reset the form, and show a confirmation message.
+4. Render one history row and the total from the same state so a successful add proves the full data path.
+
+**Done when:** a student can add a valid session, see it immediately, refresh, and see it again; invalid values never enter storage.
+
+### Step 4 — Complete record management and filters
+
+1. Replace the temporary row with the 21st.dev Filter Table pattern adapted for sessions: newest date first, stable tie order, subject filter, inclusive start/end date, match count, and Clear filters.
+2. Add Edit mode using the same form and preserve the session ID. Update `updatedAt` without changing `createdAt`.
+3. Add Delete using the 21st.dev Alert Dialog. Name the record, make Cancel safe and focused first, return focus to the triggering row action, then persist only after confirmation.
+4. Add browser tests for add → reload → edit → filter → delete → reload and confirm all derived values change after each mutation.
+
+**Done when:** F1–F4 work with keyboard and touch, filters do not alter dashboard scope, and no mutation leaves stale state.
+
+### Step 5 — Add goal and dashboard outcomes
+
+1. Add goal editing in a Card using Input and Button. Validate a positive goal with at most one decimal hour and store minutes.
+2. Add the weekly total Card, Progress component, weakest-subject Card, and the selected horizontal Bar Chart. Feed all of them from selectors, never copied totals.
+3. Keep the chart's text/table alternative and exact subject minutes. Show clear empty states for no sessions, no goal, and no matching filter results.
+4. Verify the fixture values by hand and in automated tests before adding visual polish.
+
+**Done when:** the dashboard answers what was studied, where time went, what needs revision, and how far the student is from the target.
+
+### Step 6 — Add reactive smart alerts and responsive polish
+
+1. Use Alert for the inactive-subject message and goal shortfall/success message. Compute them from current state after every add, edit, delete, and goal update.
+2. Check the 320px layout, desktop layout, keyboard order, focus visibility, contrast, reduced motion, screen-reader names, and chart/table parity.
+3. Add fictional sample data only behind an explicit Load sample data action; never seed it silently.
+4. Use Ponytail review criteria to inspect data loss, stale selectors, swallowed storage errors, unnecessary dependencies, and missing high-risk tests. Remove decorative or speculative code that does not support the six features.
+
+**Done when:** all six features pass the acceptance checklist and the page remains understandable without color, hover, animation, or a large screen.
+
+### Step 7 — Release candidate and submission
+
+1. Run the clean install, typecheck, lint, test suite, and production build. Fix failures before deployment.
+2. Inspect the diff and dependency list; search tracked files for secrets and accidental 21st.dev API keys.
+3. Deploy the static app with anonymous access. Test the real URL in an incognito window on phone and desktop widths.
+4. Update README with the app description, six features, screenshots, setup commands, every AI/tool/library used, 21st.dev component authors/licenses, live URL, and video URL.
+5. Record the 2–3 minute demonstration only after the deployed build passes. Verify the three submission links and keep the app live through 27 December 2026.
+
+**Done when:** the public repository, anonymous live app, and accessible video all work from a clean browser and the submission is ready before 19 December 2026, 11:59 PM IST.
+
+### Implementation loop for every package
+
+For each package: write or update a failing behavior test, make the smallest complete change, run the focused test, run typecheck/lint, inspect the mobile result, then commit. After each commit, check the acceptance criterion in this plan. If a package exposes a new product decision, update `GLOSSARY.md`, the decision log, and the affected tests before proceeding.
