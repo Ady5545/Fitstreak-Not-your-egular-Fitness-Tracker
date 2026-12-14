@@ -17,7 +17,7 @@ import {
   subjectSummaries,
   weeklySessions,
 } from './domain';
-import { authConfigured, supabase } from './authClient';
+import { authConfigError, authConfigured, supabase } from './authClient';
 import './StudyPages.css';
 
 type Props = {
@@ -426,14 +426,22 @@ export function AccountPage() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(authConfigured);
   useEffect(() => {
     if (!supabase) return;
-    void supabase.auth.getUser().then(({ data }) => setUser(data.user));
+    void supabase.auth.getSession().then(({ data, error }) => {
+      setUser(data.session?.user ?? null);
+      if (error) setMessage(error.message);
+      setLoading(false);
+    });
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) =>
-      setUser(session?.user ?? null),
-    );
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      setUser(session?.user ?? null);
+      setLoading(false);
+      if (event === 'SIGNED_IN') setMessage('You are signed in.');
+      if (event === 'SIGNED_OUT') setMessage('You have signed out.');
+    });
     return () => subscription.unsubscribe();
   }, []);
   async function submit(e: FormEvent) {
@@ -441,36 +449,57 @@ export function AccountPage() {
     if (!supabase) return;
     setBusy(true);
     setMessage('');
-    const result =
-      mode === 'signup'
-        ? await supabase.auth.signUp({ email, password })
-        : await supabase.auth.signInWithPassword({ email, password });
-    setBusy(false);
-    setMessage(
-      result.error?.message ??
-        (mode === 'signup'
-          ? 'Check your email for a confirmation link.'
-          : 'You are signed in.'),
-    );
+    try {
+      const result =
+        mode === 'signup'
+          ? await supabase.auth.signUp({
+              email: email.trim(),
+              password,
+              options: { emailRedirectTo: `${window.location.origin}/login` },
+            })
+          : await supabase.auth.signInWithPassword({ email: email.trim(), password });
+      if (result.error) throw result.error;
+      setMessage(
+        mode === 'signup'
+          ? result.data.session
+            ? 'Account created. You are signed in.'
+            : 'Account created. Check your email to confirm it, then sign in.'
+          : 'You are signed in.',
+      );
+      if (result.data.session) setUser(result.data.session.user);
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'Authentication failed. Try again.');
+    } finally {
+      setBusy(false);
+    }
   }
   async function google() {
     if (!supabase) return;
     setBusy(true);
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: { redirectTo: window.location.origin },
-    });
-    if (error) {
-      setMessage(error.message);
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: `${window.location.origin}/login` },
+      });
+      if (error) throw error;
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'Google sign-in failed. Try again.');
       setBusy(false);
     }
   }
   async function signOut() {
     if (!supabase) return;
     setBusy(true);
-    const { error } = await supabase.auth.signOut();
-    setBusy(false);
-    setMessage(error?.message ?? 'You have signed out.');
+    try {
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
+      setUser(null);
+      setMessage('You have signed out.');
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'Sign out failed. Try again.');
+    } finally {
+      setBusy(false);
+    }
   }
   return (
     <section className="account-page">
@@ -502,7 +531,9 @@ export function AccountPage() {
                 ? 'Welcome back.'
                 : 'Create your account.'}
           </h2>
-          {user ? (
+          {loading ? (
+            <p className="account-hint" role="status">Checking your session…</p>
+          ) : user ? (
             <>
               <p className="account-hint">
                 Signed in as {user.email}. Your study log currently stays in
@@ -521,8 +552,8 @@ export function AccountPage() {
             <>
               <p className="account-hint">
                 {authConfigured
-                  ? 'Optional account access. Your study log currently stays in this browser.'
-                  : 'Account sign-in is not configured yet. You can still use every planner feature without signing in.'}
+                  ? 'Your account session is handled securely by Supabase. Your study log stays in this browser.'
+                  : 'Accounts are not enabled on this deployment yet. You can still use every planner feature without signing in.'}
               </p>
               <div className="account-tabs">
                 <button
@@ -592,10 +623,10 @@ export function AccountPage() {
               >
                 <b>G</b> Google
               </button>
-              {!supabase && (
+              {authConfigError && (
                 <p className="config-note">
-                  To enable accounts, configure the Supabase URL and anon key
-                  and turn on Google in Supabase Auth.
+                  {authConfigError} Configure email auth and Google OAuth in
+                  Supabase, then redeploy.
                 </p>
               )}
             </>

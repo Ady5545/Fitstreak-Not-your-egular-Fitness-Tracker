@@ -12,7 +12,7 @@ StudySprint is a browser-first study workspace for building a realistic study rh
 - **Focus room (`/focus`)** — complete a 15, 25, or 45 minute sprint and save it directly into the study log.
 - **Account (`/login`)** — optional email/password and Google sign-in. Students can use every planner feature as guests.
 
-Sessions and goals remain in the current browser. Authentication does not currently sync study data. Account controls need Supabase URL/key values, email auth, and Google OAuth configuration before they can be used. See `.env.example` and Supabase Auth settings; never commit secrets.
+Sessions and goals remain in the current browser. Authentication does not sync study data. Account controls require the two public Supabase API values, email auth, and Google OAuth configuration. Copy `.env.example` to `.env.local`, add the URL and anon key from Supabase Project Settings → API, then set the Supabase Site URL and redirect URL to `https://studysprint-ady19.vercel.app/login`. Add the same two `VITE_` values to the Vercel project for Production and redeploy. Never put a Supabase service-role key in Vite or Git.
 
 ## Design direction
 
