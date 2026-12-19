@@ -43,9 +43,12 @@ Expect 180 minutes, walking 60, cycling 60, sports 60, three active days, 60% an
 
 ## Evidence log
 
-All checks are pending. Record browser, viewport, build SHA and failure details with each run.
+Production build checked in Chromium with Python Playwright. Each pass covers the scripted user journey in [browser.py](../tests/browser.py). Phone sizes are emulated. Physical-device and Safari checks remain pending.
 
-| Device | F1 | F2 | F3 | F4 | F5 | F6 |
+| Viewport | F1 | F2 | F3 | F4 | F5 | F6 |
 |---|---|---|---|---|---|---|
-| Laptop | — | — | — | — | — | — |
-| Small phone | — | — | — | — | — | — |
+| 1280 × 900 | Pass | Pass | Pass | Pass | Pass | Pass |
+| 375 × 812 | Pass | Pass | Pass | Pass | Pass | Pass |
+| 320 × 812 | Pass | Pass | Pass | Pass | Pass | Pass |
+
+Six data tests passed. Separate checks covered switching to dark mode, pausing the movement timer and applying its duration, and opening About.
