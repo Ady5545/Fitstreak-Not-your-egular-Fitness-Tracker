@@ -20,7 +20,6 @@ import {
   Info,
   Settings2,
   X,
-  ArrowUpRight,
   Flag,
   ChevronRight,
 } from "lucide-react";
@@ -35,6 +34,7 @@ import {
   type Action,
 } from "./data";
 import { Editor, History } from "./Records";
+import About from "./About";
 import Landscape from "./Landscape";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/dm-sans";
@@ -490,29 +490,7 @@ function App() {
             />
           </section>
         ) : (
-          <section className="hero about">
-            <div className="art">
-              <Landscape />
-            </div>
-            <div className="heroText">
-              <h2>Built by Aadyant Bansal</h2>
-              <p>
-                I build web experiences and interactive 3D projects. I made
-                FitStreak for students fitting movement between classes, tuition
-                and screen time.
-              </p>
-              <p>
-                Each lap covers today and the six days before it. Your records
-                stay in this browser.
-              </p>
-              <a href="https://aadyant-portfolio.vercel.app">
-                Portfolio <ArrowUpRight />
-              </a>{" "}
-              <a href="https://github.com/Ady5545">
-                GitHub <ArrowUpRight />
-              </a>
-            </div>
-          </section>
+          <About />
         )}
         <footer>
           FitStreak · IAIB 2026 <span>Saved on this device</span>
