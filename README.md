@@ -74,7 +74,7 @@ The [mobile shop plan](docs/SHOP.md) covers Rust, rustup, rustfmt, WebAssembly a
 
 ## Tools and credits
 
-The shop uses Rust compiled to WebAssembly with rustup and rustfmt for development. The About page uses key artwork from [Aadyant’s portfolio](https://aadyant-portfolio.vercel.app/about). Demo preparation used Python, Playwright, Chromium, Pillow, Open Sans and FFmpeg.
+The shop uses Rust compiled to WebAssembly with rustup and rustfmt for development. The About page uses key artwork from [Aadyant’s portfolio](https://aadyant-portfolio.vercel.app/about). Demo preparation used Python, Playwright, Chromium, Pillow, NumPy, Open Sans, FFmpeg and FFprobe. The demonstration uses fictional records and an original synthesised soundtrack.
 
 Planning used OpenAI ChatGPT and Codex with subagents, GitHub and its connector, Git, GitHub CLI, Bash, curl, Python and JavaScript. Design and workflow references include [DevForge](https://github.com/Affan0786isOP/DevForge) (AutoForge, CreativeForge, UIForge, AnimForge and QualityForge), [ComponentForge](https://github.com/Affan0786isOP/ComponentForge), [Ponytail](https://github.com/DietrichGebert/ponytail) and [Matt Pocock’s TDD guidance](https://github.com/mattpocock/skills). Built with React, TypeScript, Vite, Lucide React, Fontsource Variable (Manrope and DM Sans), CSS and an original inline SVG. Development and verification used Node.js, npm, React type packages, Prettier, Node test runner, Python Playwright, Chromium and Pillow. See [package-lock.json](package-lock.json) for exact dependency versions. Design review also used [Agentic Awesome Skills](https://github.com/sickn33/agentic-awesome-skills) and the site is hosted on Vercel. No app builder was used.
 
