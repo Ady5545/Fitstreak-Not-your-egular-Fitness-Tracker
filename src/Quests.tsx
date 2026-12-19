@@ -4,6 +4,7 @@ import Buddy from "./Buddy";
 import { choices, rewards, type Plan } from "./rewards";
 import type { Entry } from "./data";
 import "./quests.css";
+import { Shop, useOutfit } from "./Shop";
 
 const key = "fitstreak:dash:plans";
 const seenKey = "fitstreak:dash:seen";
@@ -30,6 +31,7 @@ export default function Quests({
   streak: number;
   log: () => void;
 }) {
+  const outfit = useOutfit();
   const [plans, setPlans] = useState<Record<string, Plan>>(() => {
     try {
       return loadPlans();
@@ -135,7 +137,11 @@ export default function Quests({
           </div>
         )}
         <div className="buddy">
-          <Buddy happy={done || !!party} />
+          <Buddy
+            happy={done || !!party}
+            skin={outfit.skin}
+            gear={outfit.gear}
+          />
         </div>
         <div>
           <strong role="status">
@@ -182,6 +188,7 @@ export default function Quests({
           {50 - (xp % 50)} XP to level {level + 1} · {bonus} streak XP earned
         </small>
       </div>
+      <Shop xp={xp} outfit={outfit} />
       <div className="row questTitle">
         <h3>Daily quests</h3>
         <span>{count} / 2 complete</span>

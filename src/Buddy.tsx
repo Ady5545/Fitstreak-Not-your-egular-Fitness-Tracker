@@ -1,11 +1,19 @@
-export default function Buddy({ happy }: { happy: boolean }) {
+export default function Buddy({
+  happy,
+  skin = 0,
+  gear = 5,
+}: {
+  happy: boolean;
+  skin?: number;
+  gear?: number;
+}) {
   return (
     <svg
       width="100%"
       height="100%"
       viewBox="0 0 180 180"
       aria-hidden="true"
-      className="quest-buddy"
+      className={"quest-buddy skin-" + skin}
     >
       <style>{`
         @media (prefers-reduced-motion: no-preference) {
@@ -82,6 +90,43 @@ export default function Buddy({ happy }: { happy: boolean }) {
           <path d="M67 97q9 3 19-1-1 14-10 13-7-1-9-12Z" fill="#221d23" />
         ) : (
           <path d="M70 98q7 9 14-1" fill="none" />
+        )}
+        {gear === 6 && (
+          <g fill="#202437" strokeWidth="3">
+            <path d="M46 80h57M50 80h23v7q-1 14-16 6-6-3-7-13Zm29 0h23q0 17-15 14-8-1-8-14Z" />
+            <path d="m56 88 5-5m25 5 5-5" stroke="#91e9ff" />
+          </g>
+        )}
+        {gear === 7 && (
+          <g fill="#ffdd54">
+            <path d="M43 59q31 10 67-12l5 11Q82 81 40 70Z" />
+            <path d="m43 62-20-11 4 13-12 11 26-6Z" />
+            <path d="M53 66q20 3 49-10" stroke="white" strokeWidth="3" />
+          </g>
+        )}
+        {gear === 8 && (
+          <g fill="#a794ff">
+            <path
+              d="M37 82Q33 15 82 25q31 3 32 42"
+              fill="none"
+              strokeWidth="12"
+            />
+            <path
+              d="M37 82Q33 15 82 25q31 3 32 42"
+              fill="none"
+              stroke="#bdaaff"
+              strokeWidth="5"
+            />
+            <rect x="29" y="70" width="19" height="31" rx="8" />
+            <rect x="105" y="63" width="16" height="28" rx="7" />
+          </g>
+        )}
+        {gear === 9 && (
+          <g transform="rotate(-9 76 40)" fill="#ffcf40">
+            <path d="M52 49 43 16l19 12L76 6l14 22 20-12-10 33Z" />
+            <path d="M53 41h46" stroke="#f18a27" />
+            <path d="m76 21 6 8-6 7-6-7Z" fill="#f54a5b" strokeWidth="2" />
+          </g>
         )}
         {happy && (
           <path

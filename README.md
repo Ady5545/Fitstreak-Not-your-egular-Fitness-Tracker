@@ -48,6 +48,12 @@ Select Coach in the header for a seven-day review, an energy-based suggestion an
 
 The browser compares the latest session with its three nearest neighbors by activity and duration. The coach uses simple rules for limited history, low energy and rest. These are descriptive comparisons of self-reported ratings, not medical advice. No model downloads, API keys or server calls are required for analysis.
 
+### Dash Shop
+
+Open Coach → Dash Shop to preview skins and accessories. Swipe the preview or use the arrows, then choose Unlock & equip to spend XP. Purchases stay on this device. Lifetime XP and levels stay independent of the shop balance. The original outfit remains free.
+
+The [mobile shop plan](docs/SHOP.md) covers Rust, rustup, rustfmt, WebAssembly and the React interface. Run `python tests/shop.py` against a preview with URL and CHROMIUM set as in the browser tests.
+
 ## Project documents
 
 - [Build plan and data decisions](PLAN.md)
