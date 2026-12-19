@@ -51,4 +51,4 @@ Production build checked in Chromium with Python Playwright. Each pass covers th
 | 375 × 812 | Pass | Pass | Pass | Pass | Pass | Pass |
 | 320 × 812 | Pass | Pass | Pass | Pass | Pass | Pass |
 
-Six data tests passed. Separate checks covered switching to dark mode, pausing the movement timer and applying its duration, and opening About.
+Six data tests and three local coach tests passed. Browser checks include XP, milestones and the local explanation. Separate checks covered switching to dark mode, pausing the movement timer and applying its duration, and opening About.

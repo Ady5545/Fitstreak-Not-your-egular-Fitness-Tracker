@@ -1,0 +1,254 @@
+nav {
+  border-radius: 15px;
+}
+nav button,
+.prefs fieldset button,
+.primary,
+.goal,
+.rec-actions button,
+.streak,
+.toast {
+  border-radius: 11px;
+}
+.page0 h1 {
+  font-size: clamp(27px, 3.25vw, 43px);
+  letter-spacing: -0.055em;
+  line-height: 1.12;
+}
+.page0 h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+.brand img {
+  animation: mini-intro 0.48s ease-out;
+}
+@keyframes mini-intro {
+  0% {
+    transform: scale(0.65) rotate(-12deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.09) rotate(3deg);
+  }
+}
+.coachButton,
+.coachIntro,
+.level,
+.path,
+.path span,
+.coachButton span {
+  display: flex;
+  align-items: center;
+}
+.coachButton {
+  background: var(--soft);
+  border-radius: 11px;
+  gap: 3px;
+  font-size: 14px;
+  font-weight: 700;
+  height: 44px;
+  padding: 0 12px 0 5px;
+}
+.coachButton span {
+  width: 38px;
+  height: 38px;
+}
+.coachButton:hover span {
+  transform: rotate(-8deg);
+}
+.coachButton span {
+  transition: transform 0.24s;
+}
+.coach {
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0 clamp(16px, 4vw, 24px) 22px;
+  width: min(94vw, 464px);
+  max-height: 92dvh;
+  overscroll-behavior: none;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 14px 70px #0003;
+}
+.coach[open] {
+  animation: enter 0.22s both;
+}
+.coach::backdrop {
+  background: #15161b77;
+  backdrop-filter: blur(5px);
+}
+.coachTop {
+  position: sticky;
+  top: 0;
+  padding: 14px 0 6px;
+  background: var(--surface);
+  z-index: 1;
+}
+.coachIntro {
+  gap: 12px;
+  margin: 2px 0 14px;
+}
+.coachIntro strong {
+  font-size: 19px;
+  letter-spacing: -0.035em;
+}
+.buddy {
+  flex: none;
+  width: 86px;
+  height: 86px;
+}
+.coach p,
+.coach details {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 4px 0 0;
+}
+.coach h3 {
+  font-size: 16px;
+  letter-spacing: -0.025em;
+}
+.coach article h3 {
+  margin-top: 14px;
+}
+.coach details {
+  margin: 15px 0;
+}
+.coach summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--accent);
+}
+.coach .primary {
+  width: 100%;
+  min-height: 46px;
+}
+.pathBox {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+}
+.path {
+  justify-content: space-between;
+  margin: 15px 0 9px;
+  position: relative;
+  isolation: isolate;
+}
+.path:before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 17px;
+  height: 3px;
+  background: var(--line);
+  z-index: -1;
+}
+.path > div {
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+.path span {
+  margin: 0 auto 4px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  justify-content: center;
+  font-size: 15px;
+}
+.path .next span {
+  border-color: var(--accent);
+  color: var(--accent);
+  animation: mini-intro 0.5s;
+}
+.path .done span {
+  background: var(--lime);
+  color: white;
+  border-color: var(--lime);
+}
+.level {
+  gap: 12px;
+  font-size: 13px;
+  margin: 14px 0 4px;
+}
+.level progress {
+  flex: 1;
+  width: 0;
+}
+.pathBox small {
+  font-size: 12px;
+  color: var(--muted);
+}
+@media (max-width: 940px) {
+  .tools {
+    gap: 5px;
+  }
+  nav button {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 810px) {
+  .coachButton {
+    font-size: 13px;
+    padding: 0 6px;
+  }
+  .coachButton span {
+    width: 29px;
+  }
+  .top {
+    gap: 4px;
+  }
+  .tools .circle {
+    width: 39px;
+    height: 39px;
+  }
+}
+@media (max-width: 720px) {
+  nav button {
+    padding: 0 4px;
+  }
+  .page0 h1 {
+    font-size: clamp(19px, 5.7vw, 28px);
+  }
+  .page0 h1 em {
+    display: block;
+  }
+  .heading .add {
+    padding-inline: 11px;
+  }
+  .page0 .eyebrow {
+    font-size: 11px;
+  }
+}
+@media (max-width: 385px) {
+  .top .brand {
+    font-size: 19px;
+    gap: 5px;
+  }
+  .brand img {
+    width: 28px;
+  }
+  .tools {
+    gap: 3px;
+  }
+  .tools .circle {
+    width: 36px;
+    height: 36px;
+  }
+  .coachButton {
+    height: 37px;
+  }
+  .heading .add {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  .page0 .eyebrow {
+    font-size: 10px;
+    gap: 3px;
+  }
+}

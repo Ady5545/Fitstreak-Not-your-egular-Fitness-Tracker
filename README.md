@@ -1,5 +1,7 @@
 # FitStreak
 
+**Not your regular fitness tracker** · [Open FitStreak](https://fitstreak-aadyant.vercel.app/)
+
 **IAIB 2026 · Fitness and Activity Tracker**
 
 How much did you move between school, tuition and screen time? FitStreak turns seven days of walking, cycling and sport into a lap around a track. Each logged minute fills the lap toward a weekly goal.
@@ -40,6 +42,12 @@ With a goal of 300 minutes, logging 30 minutes of cycling at energy 4/5 fills 10
 
 The app opens without login. Entries stay in the current browser profile on that site. Clearing site data removes them. Use fictional records only.
 
+## Coach
+
+Select Coach in the header for a seven-day review, an energy-based suggestion and milestones at 1, 3, 5 and 7 active days. Each distinct logged date contributes 10 XP. Every 50 XP advances a level. Edits and deletions recalculate progress.
+
+The browser compares the latest session with its three nearest neighbors by activity and duration. The coach uses simple rules for limited history, low energy and rest. These are descriptive comparisons of self-reported ratings, not medical advice. No model downloads, API keys or server calls are required for analysis.
+
 ## Project documents
 
 - [Build plan and data decisions](PLAN.md)
@@ -49,7 +57,7 @@ The app opens without login. Entries stay in the current browser profile on that
 
 ## Tools and credits
 
-Planning used OpenAI ChatGPT and Codex with subagents, GitHub and its connector, Git, GitHub CLI, Bash, curl, Python and JavaScript. Design and workflow references include [DevForge](https://github.com/Affan0786isOP/DevForge) (AutoForge, CreativeForge, UIForge, AnimForge and QualityForge), [ComponentForge](https://github.com/Affan0786isOP/ComponentForge), [Ponytail](https://github.com/DietrichGebert/ponytail) and [Matt Pocock’s TDD guidance](https://github.com/mattpocock/skills). Built with React, TypeScript, Vite, Lucide React, Fontsource Variable (Manrope and DM Sans), CSS and an original inline SVG. Development and verification used Node.js, npm, React type packages, Prettier, Node test runner, Python Playwright, Chromium and Pillow. See [package-lock.json](package-lock.json) for exact dependency versions. No app builder was used.
+Planning used OpenAI ChatGPT and Codex with subagents, GitHub and its connector, Git, GitHub CLI, Bash, curl, Python and JavaScript. Design and workflow references include [DevForge](https://github.com/Affan0786isOP/DevForge) (AutoForge, CreativeForge, UIForge, AnimForge and QualityForge), [ComponentForge](https://github.com/Affan0786isOP/ComponentForge), [Ponytail](https://github.com/DietrichGebert/ponytail) and [Matt Pocock’s TDD guidance](https://github.com/mattpocock/skills). Built with React, TypeScript, Vite, Lucide React, Fontsource Variable (Manrope and DM Sans), CSS and an original inline SVG. Development and verification used Node.js, npm, React type packages, Prettier, Node test runner, Python Playwright, Chromium and Pillow. See [package-lock.json](package-lock.json) for exact dependency versions. Design review also used [Agentic Awesome Skills](https://github.com/sickn33/agentic-awesome-skills) and the site is hosted on Vercel. No app builder was used.
 
 The streak counts consecutive active dates ending today or yesterday. The dashboard covers local dates, including today and the prior six days. The app uses localStorage and Web Locks where available. In browsers without Web Locks avoid editing in simultaneous tabs. There is no cloud backup.
 

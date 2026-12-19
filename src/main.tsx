@@ -39,6 +39,10 @@ import Landscape from "./Landscape";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/dm-sans";
 import "./style.css";
+import "./viewport.css";
+import "./coach.css";
+import Coach from "./CoachPanel";
+import Buddy from "./Buddy";
 
 const root = document.documentElement;
 const pages = ["Overview", "History", "About"];
@@ -116,7 +120,7 @@ function App() {
     [page, go] = useState(0),
     [filter, filterBy] = useState<{ date?: string; activity?: string }>({}),
     [settings, prefs] = useState(false),
-    [scroll, scrolled] = useState(false);
+    [showCoach, setCoach] = useState(false);
   const [editor, open] = useState<{
     mode: "log" | "goal" | "delete";
     entry?: Entry;
@@ -156,15 +160,12 @@ function App() {
   useEffect(() => {
     refresh();
     let id = setInterval(() => date(today()), 10000);
-    const onScroll = () => scrolled(scrollY > 40);
-    addEventListener("scroll", onScroll);
     addEventListener("focus", refresh);
     addEventListener("storage", refresh);
     return () => {
       clearInterval(id);
       removeEventListener("focus", refresh);
       removeEventListener("storage", refresh);
-      removeEventListener("scroll", onScroll);
     };
   }, []);
   useEffect(() => {
@@ -176,7 +177,6 @@ function App() {
   function nav(i: number, f = {}) {
     filterBy(f);
     go(i);
-    window.scrollTo(0, 0);
   }
   const edit = (entry?: Entry) => open({ mode: "log", entry, base: data }),
     remove = (entry: Entry) => open({ mode: "delete", entry, base: data });
@@ -215,7 +215,7 @@ function App() {
     (theme === "system" && matchMedia("(prefers-color-scheme:dark)").matches);
   return (
     <>
-      <header className={scroll ? "floating" : ""}>
+      <header>
         <div className="wrap top">
           <button className="brand" onClick={() => nav(0)}>
             <img src="/mark.svg" alt="" />
@@ -238,6 +238,17 @@ function App() {
           </nav>
           <div className="tools">
             <button
+              className="coachButton"
+              onClick={() => setCoach(true)}
+              aria-label="Coach"
+              aria-haspopup="dialog"
+            >
+              <span>
+                <Buddy happy={data.entries.some((e) => e.date === day)} />
+              </span>
+              Coach
+            </button>
+            <button
               className="circle"
               aria-label="Toggle theme"
               onClick={() => change("theme", dark ? "light" : "dark")}
@@ -254,7 +265,7 @@ function App() {
           </div>
         </div>
       </header>
-      <main className="wrap" key={page}>
+      <main className={"wrap page" + page} key={page}>
         {error && <p role="alert">{error}</p>}
         <div className="row heading">
           <div>
@@ -267,7 +278,15 @@ function App() {
               })}
             </div>
             <h1>
-              {["Your overview", "Activity history", "About FitStreak"][page]}
+              {
+                [
+                  <>
+                    Not your regular <em>fitness tracker</em>
+                  </>,
+                  "Activity history",
+                  "About FitStreak",
+                ][page]
+              }
             </h1>
           </div>
           <button className="primary add" onClick={() => edit()}>
@@ -474,6 +493,17 @@ function App() {
           FitStreak · IAIB 2026 <span>Saved on this device</span>
         </footer>
       </main>
+      {showCoach && (
+        <Coach
+          data={data}
+          day={day}
+          close={() => setCoach(false)}
+          log={() => {
+            setCoach(false);
+            edit();
+          }}
+        />
+      )}
       {settings && (
         <Settings close={() => prefs(false)} {...{ theme, motion, change }} />
       )}
