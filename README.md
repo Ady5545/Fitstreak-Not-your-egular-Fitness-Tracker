@@ -6,6 +6,14 @@
 
 FitStreak helps students see how much they move between school, tuition and screen time. Record a walk, ride or game, rate your energy afterwards and watch each minute fill a lap toward your weekly goal. The tracker and Dash, its coaching companion, run in your browser without an account.
 
+## How I built FitStreak
+
+I used **OpenAI Codex** as my only AI coding assistant for the entire FitStreak app, from the first working version through the dashboard, Dash, the shop, mobile layouts and tests. My selected configuration was **6.3 Astra Medium**.
+
+— Aadyant Bansal
+
+The [tools and credits](#tools-and-credits) section lists the libraries, planning tools, design references and video tools separately.
+
 ## Try it with fictional data
 
 1. Set a goal of **300 minutes**. Log 45 minutes of walking six days ago, 60 minutes of cycling and 15 minutes of walking four days ago, then 60 minutes of sports three days ago. Use energy 4/5 throughout.
@@ -74,7 +82,7 @@ The [mobile shop plan](docs/SHOP.md) covers Rust, rustup, rustfmt, WebAssembly a
 
 ## Tools and credits
 
-The shop uses Rust compiled to WebAssembly with rustup and rustfmt for development. The About page uses key artwork from [Aadyant’s portfolio](https://aadyant-portfolio.vercel.app/about). Demo preparation used Python, Playwright, Chromium, Pillow, NumPy, Open Sans, FFmpeg and FFprobe. The demonstration uses fictional records and an original synthesised soundtrack.
+The shop uses Rust compiled to WebAssembly with rustup and rustfmt for development. The About page uses key artwork from [Aadyant’s portfolio](https://aadyant-portfolio.vercel.app/about). Demo preparation used Codex, Python, Playwright, Chromium, Pillow, NumPy, Open Sans, FFmpeg and FFprobe. I recorded the presentation on my Mac. The edit used local transcription with faster-whisper (Whisper tiny.en and CTranslate2) to locate retakes. The demo uses fictional records, an original synthesised soundtrack and custom sound effects.
 
 Planning used OpenAI ChatGPT and Codex with subagents, GitHub and its connector, Git, GitHub CLI, Bash, curl, Python and JavaScript. Design and workflow references include [DevForge](https://github.com/Affan0786isOP/DevForge) (AutoForge, CreativeForge, UIForge, AnimForge and QualityForge), [ComponentForge](https://github.com/Affan0786isOP/ComponentForge), [Ponytail](https://github.com/DietrichGebert/ponytail) and [Matt Pocock’s TDD guidance](https://github.com/mattpocock/skills). Built with React, TypeScript, Vite, Lucide React, Fontsource Variable (Manrope and DM Sans), CSS and an original inline SVG. Development and verification used Node.js, npm, React type packages, Prettier, Node test runner, Python Playwright, Chromium and Pillow. See [package-lock.json](package-lock.json) for exact dependency versions. Design review also used [Agentic Awesome Skills](https://github.com/sickn33/agentic-awesome-skills) and the site is hosted on Vercel. No app builder was used.
 
