@@ -1,26 +1,35 @@
-# StudySprint
+# FitStreak
 
-StudySprint is a browser based study planner. Log time and confidence by subject, filter or correct past sessions, and track a study goal over today and the previous six days. The dashboard shows study time by subject, the lowest average confidence, and reminders based on the study log.
+**IAIB 2026 · Fitness and Activity Tracker**
 
-[Open StudySprint](https://studysprint-ady19.vercel.app)
+How much did you move between school, tuition and screen time? FitStreak turns seven days of walking, cycling and sport into a lap around a track. Each logged minute fills the lap toward a weekly goal.
 
-Sessions and the goal are stored in the current browser. The app has no account or server.
+**Status** — Planning complete. This revision contains documentation only. There is no runnable build, live demo or screenshot yet.
 
-## Run locally
+## A week in one glance
 
-```sh
-npm ci
-npm run dev
-npm test
-npm run build
-```
+With a goal of 300 minutes, logging 30 minutes of cycling at energy 4/5 fills 10% of the lap. Logging a second session today moves the lap again while the active-day count stays at one.
 
-## Optional accounts
+| Planned feature | What a student can do |
+|---|---|
+| F1 · Log | Enter date, activity, positive minutes and energy after activity from 1 to 5. |
+| F2 · History | Reopen the browser and see newest entries first. |
+| F3 · Correct | Edit or delete any session and see the dashboard update immediately. |
+| F4 · Find | Combine activity and date filters. |
+| F5 · Goals | Set a target and compare minutes, activity mix, active days and progress over today and the preceding six days. |
+| F6 · Alerts | See how many minutes remain and get a reminder after three inactive dates. |
 
-Set the two public client values from `.env.example` in `.env.local` before building. In Supabase Auth, enable email and Google, set the site's URL and allowed redirect URLs, and configure the Google OAuth credentials in Supabase. In Google Cloud, register the callback URL shown in the Supabase Google provider settings. The Google client secret belongs in Supabase only.
+The planned app opens without login. Entries stay in the current browser profile on that site. Clearing site data removes them. Use fictional records only.
 
-Guests can use the full planner. Signing in establishes an account session. Study data stays in the current browser.
+## Project documents
 
-## Tools
+- [Build plan and data decisions](PLAN.md)
+- [Mobile design and motion](docs/DESIGN.md)
+- [Acceptance tests and example week](docs/TESTS.md)
+- [Release checklist, scoring and video](docs/SUBMISSION.md)
 
-StudySprint uses React, TypeScript, Vite, Tailwind CSS, Lucide, Vitest, Motion, and Supabase Auth. The animated goal percentage adapts Julien Thibeaut's MIT licensed Motion Primitives component featured on [21st.dev](https://21st.dev/@ibelick/components/animated-number). Codex assisted with planning and development using DevForge, Matt Pocock's skills, and Ponytail guidance. Vercel hosts the web build.
+## Tools and credits
+
+Planning used OpenAI ChatGPT and Codex with subagents, GitHub and its connector, Git, GitHub CLI, Bash, curl, Python and JavaScript. Design and workflow references include [DevForge](https://github.com/Affan0786isOP/DevForge) (AutoForge, CreativeForge, UIForge, AnimForge and QualityForge), [ComponentForge](https://github.com/Affan0786isOP/ComponentForge), [Ponytail](https://github.com/DietrichGebert/ponytail) and [Matt Pocock’s TDD guidance](https://github.com/mattpocock/skills). No app builder or runtime library has been integrated yet.
+
+By [Aadyant Bansal](https://aadyant-portfolio.vercel.app) · [GitHub](https://github.com/Ady5545)
