@@ -41,6 +41,8 @@ import "@fontsource-variable/dm-sans";
 import "./style.css";
 import "./viewport.css";
 import "./coach.css";
+import { useOutfit } from "./Shop";
+import { EmptyHistory } from "./EmptyHistory";
 import Coach from "./CoachPanel";
 import Buddy from "./Buddy";
 
@@ -124,6 +126,7 @@ function App() {
   const [editor, open] = useState<{
     mode: "log" | "goal" | "delete";
     entry?: Entry;
+    preset?: string;
     base: State;
   } | null>(null);
   const [theme, T] = useState(root.dataset.theme || "system"),
@@ -185,6 +188,8 @@ function App() {
     percent = goal ? Math.floor((s.total / goal) * 100 + 1e-10) : 0;
   async function submit(action: Action) {
     const next = await mutate(action, editor!.base);
+    if (page === 1 && !data.entries.length && action.type === "save")
+      filterBy({});
     set(next);
     open(null);
     warn("");
@@ -213,6 +218,7 @@ function App() {
   const dark =
     theme === "dark" ||
     (theme === "system" && matchMedia("(prefers-color-scheme:dark)").matches);
+  const outfit = useOutfit();
   const coachAction = (
     <button
       className="coachButton"
@@ -220,8 +226,12 @@ function App() {
       aria-label="Coach"
       aria-haspopup="dialog"
     >
-      <span>
-        <Buddy happy={data.entries.some((e) => e.date === day)} />
+      <span key={outfit.state}>
+        <Buddy
+          skin={outfit.skin}
+          gear={outfit.gear}
+          happy={data.entries.some((e) => e.date === day)}
+        />
       </span>
       Coach
     </button>
@@ -460,6 +470,15 @@ function App() {
               </div>
             </section>
           </div>
+        ) : page === 1 && !data.entries.length ? (
+          <EmptyHistory
+            skin={outfit.skin}
+            gear={outfit.gear}
+            start={(preset) => {
+              filterBy({});
+              open({ mode: "log", base: data, preset });
+            }}
+          />
         ) : page === 1 ? (
           <section className="panel">
             <History
@@ -501,6 +520,7 @@ function App() {
       </main>
       {showCoach && (
         <Coach
+          outfit={outfit}
           data={data}
           day={day}
           close={() => setCoach(false)}

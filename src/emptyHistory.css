@@ -1,0 +1,126 @@
+.firstLog .trail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #202226;
+  color: #fff;
+  border-radius: 19px;
+  overflow: hidden;
+}
+.trail > div:first-child {
+  padding: clamp(18px, 3vw, 42px);
+  max-width: 520px;
+}
+.trail h2 {
+  font-size: clamp(23px, 2.5vw, 34px);
+  line-height: 1.13;
+}
+.trail p {
+  color: #e1e5ed;
+  margin-top: 12px;
+  line-height: 1.5;
+  font-size: 15px;
+}
+.trailArt {
+  position: relative;
+  width: 46%;
+  align-self: end;
+  flex: none;
+}
+.trailArt > svg {
+  width: 100%;
+  display: block;
+  mask-image: linear-gradient(90deg, transparent, #000 35%);
+}
+.trailArt > div {
+  position: absolute;
+  left: 28%;
+  bottom: 6%;
+  width: 37%;
+}
+.firstLog h3 {
+  margin: 24px 0 14px;
+  font-size: 19px;
+}
+.firstChoices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.firstChoices button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 650;
+  background: var(--bg);
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+.firstChoices button:hover {
+  border-color: var(--accent);
+}
+.firstChoices svg:first-child {
+  color: var(--accent);
+}
+.firstChoices svg:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+@media (max-width: 720px) {
+  .firstLog.panel {
+    padding: 12px;
+  }
+  .firstLog .trail {
+    display: block;
+    border-radius: 15px;
+  }
+  .trail > div:first-child {
+    padding: 18px 16px 0;
+  }
+  .trail p {
+    font-size: 13px;
+    margin-top: 7px;
+  }
+  .trailArt {
+    width: min(100%, 320px);
+    margin: 0 auto;
+  }
+  .trailArt > svg {
+    mask-image: none;
+  }
+  .firstLog h3 {
+    font-size: 17px;
+    margin: 14px 0 9px;
+  }
+  .firstChoices {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+  }
+  .firstChoices button {
+    font-size: 13px;
+    gap: 6px;
+    min-height: 46px;
+    padding: 10px 8px;
+  }
+  .firstChoices svg:first-child {
+    width: 18px;
+  }
+}
+@media (max-height: 670px) and (max-width: 720px) {
+  .trailArt {
+    width: 195px;
+  }
+  .firstChoices svg:last-child {
+    display: none;
+  }
+}
+@media (max-height: 700px) and (max-width: 720px) {
+  .firstLog .trail p,
+  .firstLog + footer { display: none; }
+  .firstLog .trail h2 { font-size: 18px; }
+  .firstLog .trail > div:first-child { padding: 12px 12px 0; }
+  .firstLog h3 { margin: 9px 0 6px; }
+  .firstLog .trailArt { width: 190px; }
+}

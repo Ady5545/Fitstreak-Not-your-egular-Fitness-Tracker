@@ -1,3 +1,4 @@
+import type { useOutfit } from "./Shop";
 import { useEffect, useRef } from "react";
 import { X, Check, Plus } from "lucide-react";
 import { summary, type State } from "./data";
@@ -5,11 +6,13 @@ import Quests from "./Quests";
 import { coach } from "./coach";
 
 export default function Coach({
+  outfit,
   data,
   day,
   close,
   log,
 }: {
+  outfit: ReturnType<typeof useOutfit>;
   data: State;
   day: string;
   close: () => void;
@@ -38,7 +41,13 @@ export default function Coach({
           <X />
         </button>
       </div>
-      <Quests entries={data.entries} day={day} streak={streak} log={log} />
+      <Quests
+        outfit={outfit}
+        entries={data.entries}
+        day={day}
+        streak={streak}
+        log={log}
+      />
       <div className="pathBox">
         <div className="row">
           <h3>Last 7 days</h3>

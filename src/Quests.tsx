@@ -21,17 +21,18 @@ function loadPlans(): Record<string, Plan> {
 }
 
 export default function Quests({
+  outfit,
   entries,
   day,
   streak,
   log,
 }: {
+  outfit: ReturnType<typeof useOutfit>;
   entries: Entry[];
   day: string;
   streak: number;
   log: () => void;
 }) {
-  const outfit = useOutfit();
   const [plans, setPlans] = useState<Record<string, Plan>>(() => {
     try {
       return loadPlans();

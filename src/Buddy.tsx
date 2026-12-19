@@ -14,6 +14,7 @@ export default function Buddy({
       viewBox="0 0 180 180"
       aria-hidden="true"
       className={"quest-buddy skin-" + skin}
+      data-gear={gear}
     >
       <style>{`
         @media (prefers-reduced-motion: no-preference) {

@@ -306,3 +306,23 @@ nav .coachButton {
     width: 21px;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduced"])
+    body:not(:has(.coach[open]))
+    .coachButton
+    span {
+    animation: outfit-hop 0.48s ease-out;
+  }
+}
+@keyframes outfit-hop {
+  0% {
+    transform: scale(0.9);
+  }
+  40% {
+    transform: translateY(-4px) rotate(-9deg) scale(1.08);
+  }
+  75% {
+    transform: translateY(1px) rotate(4deg);
+  }
+}

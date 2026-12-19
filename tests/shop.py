@@ -43,7 +43,11 @@ with sync_playwright() as pw:
         p.keyboard.press('Escape')
         p.locator('.wardrobe').wait_for(state='detached')
         assert p.locator('.dashBanner .skin-2').is_visible()
+        p.get_by_role('button',name='Close coach').click()
+        outfit='.coachButton:visible .skin-2[data-gear="8"]'
+        expect(p.locator(outfit)).to_be_visible()
         p.reload()
+        expect(p.locator(outfit)).to_be_visible()
         shop()
         balance(25)
         assert p.locator('.stage .skin-2').count()==1

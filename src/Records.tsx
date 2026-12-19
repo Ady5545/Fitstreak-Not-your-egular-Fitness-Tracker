@@ -34,12 +34,20 @@ const dateLabel = (date: string) =>
 type EditorProps = {
   mode: "log" | "goal" | "delete";
   entry?: Entry;
+  preset?: string;
   goal: number | null;
   close: () => void;
   submit: (action: Action) => Promise<void>;
 };
 
-export function Editor({ mode, entry, goal, close, submit }: EditorProps) {
+export function Editor({
+  mode,
+  preset,
+  entry,
+  goal,
+  close,
+  submit,
+}: EditorProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -143,7 +151,7 @@ export function Editor({ mode, entry, goal, close, submit }: EditorProps) {
                     name="activity"
                     value={name}
                     required
-                    defaultChecked={entry?.activity === name}
+                    defaultChecked={(entry?.activity ?? preset) === name}
                   />
                   <span>
                     <Icon size={19} />
