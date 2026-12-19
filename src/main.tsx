@@ -213,6 +213,19 @@ function App() {
   const dark =
     theme === "dark" ||
     (theme === "system" && matchMedia("(prefers-color-scheme:dark)").matches);
+  const coachAction = (
+    <button
+      className="coachButton"
+      onClick={() => setCoach(true)}
+      aria-label="Coach"
+      aria-haspopup="dialog"
+    >
+      <span>
+        <Buddy happy={data.entries.some((e) => e.date === day)} />
+      </span>
+      Coach
+    </button>
+  );
   return (
     <>
       <header>
@@ -235,19 +248,9 @@ function App() {
                 </button>
               );
             })}
+            {coachAction}
           </nav>
           <div className="tools">
-            <button
-              className="coachButton"
-              onClick={() => setCoach(true)}
-              aria-label="Coach"
-              aria-haspopup="dialog"
-            >
-              <span>
-                <Buddy happy={data.entries.some((e) => e.date === day)} />
-              </span>
-              Coach
-            </button>
             <button
               className="circle"
               aria-label="Toggle theme"
@@ -289,10 +292,13 @@ function App() {
               }
             </h1>
           </div>
-          <button className="primary add" onClick={() => edit()}>
-            <Plus size={21} />
-            Log activity
-          </button>
+          <div className="headingActions">
+            {coachAction}
+            <button className="primary add" onClick={() => edit()}>
+              <Plus size={21} />
+              Log activity
+            </button>
+          </div>
         </div>
         {page === 0 ? (
           <div className="grid">

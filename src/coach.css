@@ -252,3 +252,57 @@ nav button,
     gap: 3px;
   }
 }
+
+.headingActions {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.headingActions .coachButton,
+nav .coachButton {
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  font-weight: 750;
+}
+.headingActions .coachButton {
+  height: auto;
+  min-height: 44px;
+  padding-inline: 9px 16px;
+}
+nav .coachButton {
+  display: none;
+}
+@media (max-width: 720px) {
+  .headingActions .coachButton {
+    display: none;
+  }
+  nav .coachButton {
+    display: flex;
+    height: auto;
+    align-self: stretch;
+    padding: 0 5px;
+  }
+  nav .coachButton span {
+    width: 27px;
+    height: 30px;
+  }
+  nav button {
+    gap: 3px;
+    padding-inline: 1px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 419px) {
+  nav button:not(.coachButton) svg {
+    display: none;
+  }
+  nav .coachButton {
+    font-size: 12px;
+    gap: 1px;
+  }
+  nav .coachButton span {
+    width: 21px;
+  }
+}
