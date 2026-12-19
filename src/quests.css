@@ -1,0 +1,163 @@
+.quests {
+  margin-bottom: 18px;
+}
+.dashBanner,
+.dashFire,
+.questLine,
+.questLine span,
+.plans {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dashBanner {
+  position: relative;
+  overflow: hidden;
+  min-height: 98px;
+  gap: 12px;
+  margin: 0 0 10px;
+}
+.dashBanner strong {
+  font-size: 20px;
+  letter-spacing: -0.04em;
+}
+.dashBanner.celebrating strong {
+  color: var(--accent);
+}
+.dashBanner.celebrating .buddy {
+  animation: dashJump 0.65s ease-in-out 2;
+}
+.dashScore {
+  background: var(--bg);
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+}
+.dashScore .row,
+.questTitle span,
+.dashScore small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.dashScore .level {
+  margin: 10px 0 4px;
+}
+.dashScore .level progress {
+  height: 10px;
+}
+.dashFire {
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 750;
+}
+.dashFire svg {
+  color: #ee641c;
+  animation: dashFire 0.65s ease-out 2;
+  transform-origin: bottom;
+}
+.questTitle {
+  margin: 19px 0 4px;
+}
+.questTitle span {
+  font-weight: 650;
+}
+.questLine {
+  min-height: 47px;
+  font-size: 14px;
+}
+.questLine > svg {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.questLine + .questLine {
+  border-top: 1px solid var(--line);
+}
+.questLine button,
+.questLine span {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  min-height: 40px;
+}
+.questLine span svg {
+  width: 17px;
+}
+.plans {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.plans button {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-bottom-width: 3px;
+  border-radius: 10px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.plans button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+.sprinkles {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.sprinkles i {
+  position: absolute;
+  width: 5px;
+  height: 9px;
+  top: -12px;
+  animation: dashConfetti 1.15s ease-in forwards;
+}
+@keyframes dashConfetti {
+  to {
+    transform: translate(10px, 145px) rotate(480deg);
+    opacity: 0;
+  }
+}
+@keyframes dashJump {
+  40% {
+    transform: translateY(-7px) rotate(-9deg);
+  }
+  75% {
+    transform: translateY(3px) scale(1.07, 0.92);
+  }
+}
+@keyframes dashFire {
+  40% {
+    transform: scale(1.25) rotate(9deg);
+  }
+  70% {
+    transform: rotate(-9deg);
+  }
+}
+@media (max-width: 360px) {
+  .questLine {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .questLine button,
+  .questLine span {
+    font-size: 12px;
+  }
+  .dashBanner .buddy {
+    width: 68px;
+    height: 68px;
+  }
+  .dashBanner strong {
+    font-size: 17px;
+  }
+  .dashScore {
+    padding: 10px;
+  }
+  .dashFire {
+    font-size: 13px;
+  }
+}

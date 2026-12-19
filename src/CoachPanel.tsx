@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
-import { X, Check, Plus, Flame } from "lucide-react";
+import { X, Check, Plus } from "lucide-react";
 import { summary, type State } from "./data";
-import Buddy from "./Buddy";
+import Quests from "./Quests";
 import { coach } from "./coach";
 
 export default function Coach({
@@ -22,11 +22,6 @@ export default function Coach({
     return () => dialog.close();
   }, []);
   const { active, streak, total } = summary(data, day);
-  const hasToday = data.entries.some((entry) => entry.date === day);
-  const days = new Set(
-    data.entries.filter((entry) => entry.date <= day).map((e) => e.date),
-  ).size;
-  const xp = days * 10;
   const report = coach(data, day);
   const goals = [1, 3, 5, 7];
   const target = goals.find((t) => active < t);
@@ -38,32 +33,18 @@ export default function Coach({
       onCancel={close}
     >
       <div className="row coachTop">
-        <h2 id="coach-title">Your coach</h2>
+        <h2 id="coach-title">Dash · Your coach</h2>
         <button className="circle" aria-label="Close coach" onClick={close}>
           <X />
         </button>
       </div>
-      <div className="coachIntro">
-        <div className="buddy">
-          <Buddy happy={hasToday} />
-        </div>
-        <div>
-          <strong>
-            {hasToday
-              ? "Today counts!"
-              : days
-                ? "Welcome back!"
-                : "Let’s get moving"}
-          </strong>
-          <p>{report.achievement}</p>
-        </div>
-      </div>
+      <Quests entries={data.entries} day={day} streak={streak} log={log} />
       <div className="pathBox">
         <div className="row">
           <h3>Last 7 days</h3>
           <span className="streak">
-            <Flame size={15} />
-            {streak} day streak
+            <Check size={15} />
+            {active} of 7 active
           </span>
         </div>
         <div className="path" aria-label="Active day milestones">
@@ -91,16 +72,6 @@ export default function Coach({
               " to reach the next milestone."
             : "All four milestones reached. Enjoy a break when you need one."}
         </p>
-        <div className="level">
-          <b>Level {1 + Math.floor(xp / 50)}</b>
-          <progress
-            aria-label="XP toward next level"
-            max="50"
-            value={xp % 50}
-          />
-          <b>{xp} XP</b>
-        </div>
-        <small>10 XP per active date in your history · 50 XP per level</small>
       </div>
       <article aria-live="polite">
         <h3>{total ? "What stands out" : "Getting started"}</h3>
@@ -112,8 +83,10 @@ export default function Coach({
         <summary>How this works</summary>
         <p>
           {report.method} Analysis runs on this device. Your entries stay in
-          this browser. Milestones use a rolling week. Editing or deleting logs
-          updates XP.
+          this browser. Milestones use a rolling week. Earn 10 XP per active
+          date and 5 XP per daily plan. Consecutive days add 5 bonus XP each
+          from day two, or 15 on every seventh day. Every 50 XP earns a level.
+          Editing or deleting logs updates XP.
         </p>
       </details>
       <button className="primary" onClick={log}>

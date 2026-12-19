@@ -44,7 +44,7 @@ The app opens without login. Entries stay in the current browser profile on that
 
 ## Coach
 
-Select Coach in the header for a seven-day review, an energy-based suggestion and milestones at 1, 3, 5 and 7 active days. Each distinct logged date contributes 10 XP. Every 50 XP advances a level. Edits and deletions recalculate progress.
+Select Coach in the header for a seven-day review, an energy-based suggestion and milestones at 1, 3, 5 and 7 active days. Dash offers two daily quests. Log movement for 10 XP per distinct active date and choose tomorrow’s plan for 5 XP, including rest. Each consecutive date after the first adds 5 XP, rising to 15 XP on every seventh day. Gaps leave previous bonuses intact. The plan and celebration history stay in this browser. Every 50 XP advances a level. Edits and deletions recalculate progress.
 
 The browser compares the latest session with its three nearest neighbors by activity and duration. The coach uses simple rules for limited history, low energy and rest. These are descriptive comparisons of self-reported ratings, not medical advice. No model downloads, API keys or server calls are required for analysis.
 

@@ -75,7 +75,7 @@ def run(browser,width):
         assert p.locator('.legend b').all_text_contents()==['60 min']*3
         print(width,'F5 F6 PASS')
         click('Coach')
-        assert '40 XP' in p.locator('.level').inner_text()
+        assert '50 XP' in p.locator('.level').inner_text()
         assert p.locator('.path .done').count()==2
         p.get_by_text('How this works').click()
         assert 'Local k-NN' in p.locator('.coach details').inner_text()

@@ -498,10 +498,7 @@ function App() {
           data={data}
           day={day}
           close={() => setCoach(false)}
-          log={() => {
-            setCoach(false);
-            edit();
-          }}
+          log={() => edit()}
         />
       )}
       {settings && (
