@@ -10,14 +10,14 @@ export default function Landscape() {
     >
       <defs>
         <linearGradient id="trail-sky" x2="0" y2="1">
-          <stop stopColor="#202421" />
-          <stop offset=".65" stopColor="#647461" />
-          <stop offset="1" stopColor="#a9b993" />
+          <stop stopColor="#202226" />
+          <stop offset=".65" stopColor="#626878" />
+          <stop offset="1" stopColor="#afb5c5" />
         </linearGradient>
         <linearGradient id="trail-fade">
-          <stop stopColor="#202421" />
-          <stop offset=".13" stopColor="#202421" stopOpacity=".8" />
-          <stop offset=".44" stopColor="#202421" stopOpacity="0" />
+          <stop stopColor="#202226" />
+          <stop offset=".13" stopColor="#202226" stopOpacity=".8" />
+          <stop offset=".44" stopColor="#202226" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="trail-sun" x2=".3" y2="1">
           <stop stopColor="#fff2ba" />
@@ -34,30 +34,30 @@ export default function Landscape() {
         <path d="M66 88h152l-28-3-12-6-15 3-10-1-18 4zm224-26h121l-37-3-12-4-9 1-9 3zm14 13h72l-16-2h-31zM92 99h103l-40-2z" />
       </g>
       <path
-        fill="#98a58c"
+        fill="#979fb0"
         d="M0 153l91-46 25 13 40-24 32 23 13-6 49 27 64-34 10 2 49-32 27 19 11-5 49 32v109H0Z"
       />
       <path
-        fill="#d6d7af"
+        fill="#dddce2"
         d="m293 117 21-11 10 2 49-32 27 19-25-10-13 13 2-8-32 24 7-10-16 9-9-4zm-177 3 40-24 32 23-29-14-12 10 4-10z"
       />
       <path
-        fill="#748972"
+        fill="#79839b"
         d="M0 141l80-18 45 17 67-31 48 33 49 19 50-24 94-55 27 12v143H0Z"
       />
       <path
-        fill="#b2bc93"
+        fill="#b5bbca"
         d="m339 137 94-55 27 12-25-4-18 24 3-14-34 25 2-9z"
       />
       <path
-        fill="#516956"
+        fill="#535d72"
         d="m0 158 111-50 55 23 34 23 83 17 51-16 49-24 19 1 58-26v139H0Z"
       />
       <path
-        fill="#394f41"
+        fill="#3a4355"
         d="m0 174 111-31 52 12 55 22 88 11 46-13 63-33 45-12v113H0Z"
       />
-      <g fill="#2c4035">
+      <g fill="#2c3445">
         <use href="#trail-fir" transform="translate(357 151) scale(.55)" />
         <use href="#trail-fir" transform="translate(368 137) scale(.82)" />
         <use href="#trail-fir" transform="translate(381 142) scale(.67)" />
@@ -66,7 +66,7 @@ export default function Landscape() {
         <use href="#trail-fir" transform="translate(435 96) scale(1.3)" />
         <path d="M0 181q197 52 333 8l127-44v94H0Z" />
       </g>
-      <g fill="#1b2b24">
+      <g fill="#1b2230">
         <use href="#trail-fir" transform="translate(141 149) scale(1.1)" />
         <use href="#trail-fir" transform="translate(119 115) scale(1.6)" />
         <use href="#trail-fir" transform="translate(402 158) scale(.84)" />
@@ -74,14 +74,14 @@ export default function Landscape() {
         <use href="#trail-fir" transform="translate(453 78) scale(2)" />
         <path d="M0 208q183 27 460-24v136H0Z" />
       </g>
-      <path fill="#465443" d="M460 188Q125 212 25 320h435V208q-290 39 0-20" />
-      <path fill="#303d32" d="M460 194Q190 229 165 320h295v-93q-306 7 0-33" />
+      <path fill="#474c5a" d="M460 188Q125 212 25 320h435V208q-290 39 0-20" />
+      <path fill="#303542" d="M460 194Q190 229 165 320h295v-93q-306 7 0-33" />
       <path
-        fill="#becba4"
+        fill="#d7d9de"
         d="M460 189Q166 216 63 320H49q116-108 411-131m0 6Q191 234 211 320h-11q-12-88 260-125m0 8q-269 53-37 117h-35q-202-65 72-117"
       />
       <ellipse cx="208" cy="287" rx="114" ry="6" fill="#152019" opacity=".74" />
-      <g fill="#d6ff7a">
+      <g fill="#ff554d">
         <path d="M50 171l130-2-12 3zm17-14 92-2-11 2zm52-21 66-2-5 2zm-71 97 87-3-11 3zm79 21 98-2-8 2z" />
       </g>
 
@@ -97,7 +97,7 @@ export default function Landscape() {
       <path fill="#f7f3d9" d="m94 193 26 3-5 20-23-8z" />
       <path fill="#212622" d="m113 196 3 1-5 17-3-1z" />
       <path
-        fill="#cbfa55"
+        fill="#cf2632"
         d="M104 194q-11 5-6 16l-13 8-10 15q-10 9-11-3l17-42 8-4z"
       />
       <path
@@ -139,14 +139,14 @@ export default function Landscape() {
       />
       {/* Singlet */}
       <path
-        fill="#cbfa55"
+        fill="#cf2632"
         d="M246 84q9 10 19 8l7 14q4 11-10 24l-27 31-3 14-53-12 10-12 6-17 22-31q10-15 29-19Z"
       />
       <path
-        fill="#8ab539"
+        fill="#a71623"
         d="m259 116-17 22-26 13 23-4-22 10 17 6-2 12-53-12 16-29 29-26Z"
       />
-      <path fill="#f0ffa8" d="M198 131q18-38 48-47l5 6-23 10z" />
+      <path fill="#ff9583" d="M198 131q18-38 48-47l5 6-23 10z" />
       <path fill="#283424" d="m243 84 4-2q6 8 19 9l2 4q-15 1-25-11Z" />
       {/* Near arm */}
       <path
@@ -183,11 +183,11 @@ export default function Landscape() {
         d="M185 154q20 6 48 7l25 3-9 35-34-2-15 16-36-20q4-21 21-39Z"
       />
       <path fill="#2c352e" d="m182 161 52 6-24 4 30 14-32-6-24 10 13-15Z" />
-      <path fill="#dbff75" d="m248 164 3 1-8 30-3-1zm-81 25 31 18-2 2-31-18z" />
+      <path fill="#ff493f" d="m248 164 3 1-8 30-3-1zm-81 25 31 18-2 2-31-18z" />
       <path fill="#fff5da" d="m251 230 20 7-10 23-18-5Z" />
-      <path fill="#202421" d="m250 234 19 7-1 3-19-7z" />
+      <path fill="#202226" d="m250 234 19 7-1 3-19-7z" />
       <path
-        fill="#cbfa55"
+        fill="#cf2632"
         d="M243 248q9 10 19 4l14 14 16 4q8 3 4 9h-31l-30-11z"
       />
       <path

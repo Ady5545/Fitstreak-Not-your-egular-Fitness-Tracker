@@ -1,7 +1,5 @@
 # FitStreak · Build plan
 
-**Design update** — The [instrument console](docs/DESIGN.md) supersedes the early running-track concept and scrolling layout below. The data rules remain unchanged.
-
 Start with one working journey. Enter a cycling session, reload the page and see the same minutes on the lap. Test that journey before adding filters, corrections and alerts.
 
 ## 1 · Design and scope

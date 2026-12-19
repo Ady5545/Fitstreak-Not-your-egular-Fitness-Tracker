@@ -8,7 +8,6 @@ import {
   Flame,
   ChartNoAxesColumn,
   Target,
-  Activity,
   CalendarDays,
   Footprints,
   Bike,
@@ -22,6 +21,7 @@ import {
   Settings2,
   X,
   ArrowUpRight,
+  Flag,
   ChevronRight,
 } from "lucide-react";
 import {
@@ -36,9 +36,7 @@ import {
 } from "./data";
 import { Editor, History } from "./Records";
 import Landscape from "./Landscape";
-import Gauge from "./Gauge";
-import "@fontsource/barlow-condensed/latin-700-italic.css";
-import "@fontsource/barlow-condensed/latin-700.css";
+import "@fontsource-variable/manrope";
 import "@fontsource-variable/dm-sans";
 import "./style.css";
 
@@ -49,12 +47,12 @@ const dateText = (
   opts: Intl.DateTimeFormatOptions = { month: "short", day: "numeric" },
 ) => new Date(day + "T12:00:00").toLocaleDateString("en-US", opts);
 const colors = [
-  "#f53523",
-  "#8192ac",
-  "#f6a333",
-  "#409e9d",
-  "#9273ce",
-  "#dc648f",
+  "#eb3744",
+  "#ada4ff",
+  "#ffa978",
+  "#77daca",
+  "#fecb48",
+  "#fa92bc",
 ];
 const icons: Record<string, typeof Bike> = {
   Walking: Footprints,
@@ -117,7 +115,8 @@ function App() {
     [day, date] = useState(today),
     [page, go] = useState(0),
     [filter, filterBy] = useState<{ date?: string; activity?: string }>({}),
-    [settings, prefs] = useState(false);
+    [settings, prefs] = useState(false),
+    [scroll, scrolled] = useState(false);
   const [editor, open] = useState<{
     mode: "log" | "goal" | "delete";
     entry?: Entry;
@@ -157,13 +156,15 @@ function App() {
   useEffect(() => {
     refresh();
     let id = setInterval(() => date(today()), 10000);
-
+    const onScroll = () => scrolled(scrollY > 40);
+    addEventListener("scroll", onScroll);
     addEventListener("focus", refresh);
     addEventListener("storage", refresh);
     return () => {
       clearInterval(id);
       removeEventListener("focus", refresh);
       removeEventListener("storage", refresh);
+      removeEventListener("scroll", onScroll);
     };
   }, []);
   useEffect(() => {
@@ -175,6 +176,7 @@ function App() {
   function nav(i: number, f = {}) {
     filterBy(f);
     go(i);
+    window.scrollTo(0, 0);
   }
   const edit = (entry?: Entry) => open({ mode: "log", entry, base: data }),
     remove = (entry: Entry) => open({ mode: "delete", entry, base: data });
@@ -190,7 +192,7 @@ function App() {
       next.goal &&
         summary(next, day).total >= next.goal &&
         (!goal || s.total < goal)
-        ? "Weekly goal reached!"
+        ? "🏁 Weekly goal reached!"
         : action.type === "goal"
           ? "Weekly goal updated"
           : action.type === "delete"
@@ -213,15 +215,13 @@ function App() {
     (theme === "system" && matchMedia("(prefers-color-scheme:dark)").matches);
   return (
     <>
-      <header>
+      <header className={scroll ? "floating" : ""}>
         <div className="wrap top">
           <button className="brand" onClick={() => nav(0)}>
             <img src="/mark.svg" alt="" />
-            <span>
-              Fit<em>Streak</em>
-            </span>
+            FitStreak
           </button>
-          <nav aria-label="Main">
+          <nav>
             {pages.map((p, i) => {
               const Icon = [House, Clock, Info][i];
               return (
@@ -254,7 +254,7 @@ function App() {
           </div>
         </div>
       </header>
-      <main className={"wrap page" + page} key={page}>
+      <main className="wrap" key={page}>
         {error && <p role="alert">{error}</p>}
         <div className="row heading">
           <div>
@@ -267,15 +267,7 @@ function App() {
               })}
             </div>
             <h1>
-              {
-                [
-                  <>
-                    Not your regular <em>fitness tracker</em>
-                  </>,
-                  "Activity history",
-                  "About FitStreak",
-                ][page]
-              }
+              {["Your overview", "Activity history", "About FitStreak"][page]}
             </h1>
           </div>
           <button className="primary add" onClick={() => edit()}>
@@ -286,17 +278,14 @@ function App() {
         {page === 0 ? (
           <div className="grid">
             <section className="hero">
-              <div className="dial">
-                <Gauge percent={percent} />
+              <div className="art">
+                <Landscape />
               </div>
               <div className="heroText">
                 <h2>
-                  <Activity size={21} />
-                  Active minutes
+                  <Target size={21} />
+                  Weekly goal
                 </h2>
-                <div className="period">
-                  Last 7 days · {dateText(days[0])} – {dateText(day)}
-                </div>
                 <div className="number" key={s.total}>
                   {s.total} <span>{goal ? "/ " + goal + " " : ""}min</span>
                 </div>
@@ -314,7 +303,7 @@ function App() {
                   className="goal"
                   onClick={() => open({ mode: "goal", base: data })}
                 >
-                  <Target size={15} />
+                  <Flag size={15} />
                   {goal ? "Edit goal" : "Set goal"}
                   <ChevronRight size={16} />
                 </button>
@@ -340,7 +329,6 @@ function App() {
                     onClick={() => nav(1, { date: d })}
                   >
                     <span>
-                      <small>{counts[i] || ""}</small>
                       <i
                         style={{
                           height:
@@ -374,7 +362,7 @@ function App() {
               ) : (
                 <div className="zero">
                   <Footprints />
-                  <h3>Ready when you are</h3>
+                  <h3>Your first lap starts here</h3>
                   <p>Log a walk, ride or game to see it here.</p>
                   <button className="link" onClick={() => edit()}>
                     Add your first activity <ArrowRight size={16} />
@@ -470,8 +458,8 @@ function App() {
                 and screen time.
               </p>
               <p>
-                Your dashboard covers today and the six days before it. Your
-                records stay in this browser.
+                Each lap covers today and the six days before it. Your records
+                stay in this browser.
               </p>
               <a href="https://aadyant-portfolio.vercel.app">
                 Portfolio <ArrowUpRight />
@@ -483,7 +471,7 @@ function App() {
           </section>
         )}
         <footer>
-          <span>FitStreak / IAIB 2026</span> <span>Stored in this browser</span>
+          FitStreak · IAIB 2026 <span>Saved on this device</span>
         </footer>
       </main>
       {settings && (
